@@ -1,6 +1,7 @@
 """MPI3501-style 480x320 panel on SPI0 CE0, with a 16-bit parallel bridge."""
 
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -36,24 +37,32 @@ def panel(rotation, spi_hz):
         if params:
             spi.writebytes([byte for value in params for byte in (0, value)])
 
-    def show(frame, field=None):
-        if len(frame) != FRAME_BYTES:
-            raise ValueError("Expected one 480 × 320 frame")
-        command(0x2A, (0, 0, 1, 0xDF))
-        if field is not None:
-            pixels = memoryview(frame)
-            for row in range(field, HEIGHT, 2):
-                hi, lo = divmod(row, 256)
-                command(0x2B, (hi, lo, hi, lo))
-                command(0x2C)
-                spi.max_speed_hz = spi_hz
-                offset = row * WIDTH * 2
-                spi.writebytes2(pixels[offset:offset + WIDTH * 2])
-            return
-        command(0x2B, (0, 0, 1, 0x3F))
+    pending = None
+
+    def finish():
+        nonlocal pending
+        if pending is not None:
+            pending.result()
+            pending = None
+
+    def show(frame, rows=HEIGHT, *, x=0, y=0, width=WIDTH):
+        nonlocal pending
+        finish()
+        if not (0 <= x < x + width <= WIDTH and 0 <= y < y + rows <= HEIGHT):
+            raise ValueError("Window outside display")
+        if len(frame) != rows * width * 2:
+            raise ValueError("Pixel data does not match display window")
+        command(0x2A, (*divmod(x, 256), *divmod(x + width - 1, 256)))
+        command(0x2B, (*divmod(y, 256), *divmod(y + rows - 1, 256)))
         command(0x2C)
         spi.max_speed_hz = spi_hz
-        spi.writebytes2(frame)
+        pixels = memoryview(frame)
+        if rows == HEIGHT or len(pixels) <= 65536:
+            spi.writebytes2(pixels)
+        else:
+            # Overlap the final 64 KiB (~21 ms at 25 MHz) with preparing the next frame.
+            spi.writebytes2(pixels[:-65536])
+            pending = writer.submit(spi.writebytes2, pixels[-65536:])
 
     try:
         spi.open(0, 0)
@@ -79,7 +88,11 @@ def panel(rotation, spi_hz):
         command(0x29)
         time.sleep(0.10)
         command(0x36, [0xE8 if rotation == 0 else 0x28])
-        yield show
+        with ThreadPoolExecutor(max_workers=1) as writer:
+            try:
+                yield show
+            finally:
+                finish()
     finally:
         spi.close()
         lgpio.gpiochip_close(chip)

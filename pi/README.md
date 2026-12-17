@@ -8,7 +8,7 @@ Run commands from the repository root on the Pi as your regular user. Keep the c
 2. Run `./pi/setup.sh stage`. It installs missing packages, enables SPI, updates group access and enables `booth-preview.service`. It disables the recognised legacy `piscreen.service` for the next boot if previously enabled. Running services stay unchanged.
 3. When ready, run `sudo reboot`. Expect a three-second title followed by the live view. Check startup with `journalctl -u booth-preview.service -b`.
 
-The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. After the first full frame, the preview alternates even and odd rows. The target is 20 updates per second at 32 MHz. Set `interlace = false` for full frames or `rotation = 180` to turn the image upside down.
+The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. The booth decodes the 720p webcam feed in a separate FFmpeg process and displays the newest frame. The booth holds the grain pattern steady and updates 16 × 16 tiles when at least eight dots change. Adjacent tiles share a transfer. One band refreshes per frame to clear small differences within 18 frames. Broad motion triggers a full preview transfer. The countdown, review, and return to live view always redraw the entire screen. Captures and prints use the original camera frames. Set `rotation = 180` to turn the image upside down.
 
 ## Check the camera or run the preview by hand
 
@@ -48,6 +48,8 @@ Run `./pi/setup.sh app` first. This Linux transport uses the Fun Print raster fo
 
 3. Print one saved image with `~/booth-venv/bin/python code/mxw01.py path/to/photo.jpg`. Add `--rotate` to turn it 90° clockwise before scaling. A 16:9 photo then prints at 384 × 683 dots, with its long edge along the roll. The live preview can stay on.
 4. To run the three-photo booth, stop the preview service as above and run `~/booth-venv/bin/python code/booth.py --spi`. Press Enter if the button is disconnected. Resume the preview service after exiting.
+
+The booth requests MXW01 status over Bluetooth every 30 seconds while the preview is idle. This uses battery but sends no paper feed or print commands. If the printer powers off, turn it back on. The booth retries automatically.
 
 ## Restore the previous boot selection
 
