@@ -11,8 +11,9 @@ INSIDE = 155.0           # design decision 2026-12-16: inside width of the box
 SLACK = 0.3              # gap to each wall
 HX = INSIDE / 2 - SLACK  # half length of both parts
 M3_HOLE = 3.4            # datasheet M3 + 0.4
-NUT_AF = 5.8             # MEASURED by test print: 5.6 grips a nut hard, 5.8 is looser. Drop-in slot, so the looser one.
-NUT_T = 2.8              # datasheet: nut 2.4 thick, + 0.4
+NUT_AF = 6.2             # slot width. Nut is 5.5 across flats, 6.35 across corners: 6.2 lets it push in by hand and still stops it spinning.
+NUT_T = 3.2              # slot thickness. Nut is 2.4 thick.
+FUNNEL = 1.5             # the top of the slot is widened this deep so the nut is easy to start
 PLATE = 3.0              # design
 BLK_X, BLK_Y, BLK_Z = 8.0, 12.0, 12.0   # screw block; 2.5 mm skin against the wall, then the nut slot
 AXIS_Z = 7.0             # screw height above the plate's back face
@@ -25,6 +26,7 @@ def block(sx, yc):
     hole = cq.Workplane("YZ", origin=(x0 - 1, yc, AXIS_Z)).circle(M3_HOLE / 2).extrude(BLK_X + 2)
     s0, s1 = sorted((sx * (HX - 2.5 - NUT_T), sx * (HX - 2.5)))
     slot = box(s0, s1, yc - NUT_AF / 2, yc + NUT_AF / 2, AXIS_Z - 3.4, BLK_Z + 1)
+    slot = slot.union(box(s0 - 0.5, s1 + 0.5, yc - NUT_AF / 2 - 0.7, yc + NUT_AF / 2 + 0.7, BLK_Z - FUNNEL, BLK_Z + 1))
     return b, hole.union(slot)
 def with_blocks(part, ys):
     cuts = None
