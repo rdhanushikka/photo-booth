@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--no-printer", action="store_true", help="save strips but do not print")
     ap.add_argument("--spi", action="store_true", help="drive the Pi 5's 3.5 inch SPI panel directly")
     ap.add_argument("--touch", action="store_true", help="use the SPI touchscreen shutter")
+    ap.add_argument("--remote", metavar="IP", help="accept signed presses from this button Pi")
     ap.add_argument("--auto", type=int, default=0, help="take this many strips without a button press, then stop")
     args = ap.parse_args()
 
@@ -97,6 +98,10 @@ def run(args, screen, tapped=None):
     photo_dir = Path(config.PHOTO_DIR)
     photo_dir.mkdir(exist_ok=True)
     camera = Camera(fake=args.fake_camera)
+    remote = None
+    if args.remote:
+        from remote import Receiver
+        remote = Receiver(args.remote)
     button = Button()
     printer = Printer("none" if args.no_printer else None)
 
@@ -114,6 +119,8 @@ def run(args, screen, tapped=None):
             pressed = button.pressed()
             new_press = pressed and not was_pressed
             if tapped and tapped():
+                new_press = True
+            if remote and remote.poll(state == "LIVE"):
                 new_press = True
             was_pressed = pressed
             if args.auto and state == "LIVE" and elapsed > 0.2:
@@ -185,6 +192,8 @@ def run(args, screen, tapped=None):
     except KeyboardInterrupt:
         print("\nPhoto booth stopped.")
     finally:
+        if remote:
+            remote.sock.close()
         camera.close()
         button.led(0)
 

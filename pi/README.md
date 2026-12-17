@@ -52,3 +52,21 @@ Run `./pi/setup.sh app` first. This Linux transport uses the Fun Print raster fo
 ## Restore the previous boot selection
 
 Run `./pi/setup.sh restore` from the same checkout and account. It disables preview startup and re-enables the previous `piscreen.service` if staging disabled it. Running services stay unchanged until reboot. Installed packages, groups and interface settings remain in place.
+
+## Wireless Qwiic shutter
+
+Keep the touchscreen on the camera Pi. With the second Pi unplugged, align the Servo pHAT over the Pi with all 40 pins seated and clearance above the cooler. Connect the Qwiic Button to the pHAT's Qwiic socket. Leave the servo power input empty. Enable I²C on the second Pi, install `python3-smbus2` and ensure its user can access `/dev/i2c-1`.
+
+Both Pis need direct UDP connectivity on port 43592. Generate one private key on the camera Pi and copy it once to the button Pi over verified SSH. Replace BUTTON_IP and CAMERA_IP below with the current IPv4 addresses. Keep the key outside the checkout.
+
+```bash
+mkdir -p ~/.config/photo-booth
+(umask 077; set -C; openssl rand 32 > ~/.config/photo-booth/shutter.key)
+ssh pi@BUTTON_IP 'umask 077; mkdir -p ~/.config/photo-booth; set -C; cat > ~/.config/photo-booth/shutter.key' < ~/.config/photo-booth/shutter.key
+```
+
+1. Run `python3 -u code/remote.py CAMERA_IP` on the button Pi.
+2. Stop the existing preview or booth before starting `~/booth-venv/bin/python -u code/booth.py --spi --touch --remote BUTTON_IP --no-printer` on the camera Pi.
+3. Click the green button once. Check for `Wireless shutter accepted` and `Strip saved`. Remove `--no-printer` to print on each session. A local Qwiic button is optional.
+
+Each press signs a fresh challenge. Both processes must be running. Restart them with updated addresses if DHCP changes either address.
