@@ -16,6 +16,7 @@ Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a 
 | `laser-cut` | `photo-booth-front-panel-button-holes.svg` | Same panel, but the arrow pad and three small buttons are cut out so printed buttons sit in the holes. | Ready for a cardboard test. |
 | `3d-print` | `photo-booth-arrow-pad-button.stl` | Placeholder arrow pad that sits in its hole. Flange glues to the back of the panel. Print 1. | Ready. Made for a 2 mm panel. |
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |
+| `code` | | The booth program for the Raspberry Pi. See `code/README.md`. | Written. Tested without hardware only. |
 | `pictures` | | Drawings of the design | |
 | `scripts` | | The Python scripts that made the files above | |
 

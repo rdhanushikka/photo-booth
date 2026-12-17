@@ -1,1 +1,5 @@
 .DS_Store
+captured_photos/
+screen-preview.png
+test-strip.png
+__pycache__/

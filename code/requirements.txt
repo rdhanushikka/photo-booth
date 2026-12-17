@@ -1,0 +1,9 @@
+numpy
+pillow
+opencv-python-headless
+smbus2
+bleak
+# Bluetooth pocket printer library (MIT licence), the same one our friends' project uses:
+funprint @ git+https://github.com/eraldonio/funprint.git@8d9b893af69448e299f9f9b2f07db68d6448916c
+# Only needed for the Sunydog USB printer:
+# python-escpos
