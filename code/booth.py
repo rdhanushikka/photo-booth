@@ -6,6 +6,7 @@ Stop with Ctrl+C.
 Try it without hardware:  python booth.py --fake-camera --no-printer --auto 1
 """
 import argparse
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -50,13 +51,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fake-camera", action="store_true", help="use a test pattern, no webcam needed")
     ap.add_argument("--no-printer", action="store_true", help="save strips but do not print")
+    ap.add_argument("--spi", action="store_true", help="drive the Pi 5's 3.5 inch SPI panel directly")
     ap.add_argument("--auto", type=int, default=0, help="take this many strips without a button press, then stop")
     args = ap.parse_args()
 
+    if args.spi:
+        import tomllib
+        pi_dir = Path(__file__).resolve().parents[1] / "pi"
+        sys.path.insert(0, str(pi_dir))
+        from camera import find_camera
+        from display import panel
+        from preview import SpiScreen
+
+        settings = tomllib.loads((pi_dir / "booth.toml").read_text())
+        config.MIRROR_PREVIEW = settings["preview"]["mirror"]
+        if not args.fake_camera:
+            device = settings["preview"]["device"]
+            config.CAMERA_ID = find_camera() if device == "auto" else device
+        with panel(**settings["display"]) as send_frame:
+            run(args, SpiScreen(send_frame))
+    else:
+        run(args, Screen())
+
+
+def run(args, screen):
     photo_dir = Path(config.PHOTO_DIR)
     photo_dir.mkdir(exist_ok=True)
     camera = Camera(fake=args.fake_camera)
-    screen = Screen()
     button = Button()
     printer = Printer("none" if args.no_printer else None)
 
@@ -95,8 +116,10 @@ def main():
                     button.led(255 if int(elapsed * (8 if n == 1 else 4)) % 2 else 0)
                     screen.show(banner(big_number(preview(photo), n), f"Photo {len(photos) + 1} of {config.PHOTOS_PER_STRIP}"))
                 else:
+                    if args.spi:
+                        photo = photo.convert("L")
                     photos.append(photo)
-                    last = preview(photo)
+                    last = preview(photo).convert("RGB")
                     photo.save(photo_dir / f"photo_{datetime.now():%Y%m%d_%H%M%S_%f}.jpg", quality=92)
                     button.led(255)
                     screen.show(Image.new("RGB", (W, H), (255, 255, 255)))
@@ -130,7 +153,8 @@ def main():
                         break
                     state, t0 = "LIVE", time.monotonic()
 
-            time.sleep(0.03)
+            if not args.spi or state == "FLASH":
+                time.sleep(0.03)
     except KeyboardInterrupt:
         print("\nPhoto booth stopped.")
     finally:

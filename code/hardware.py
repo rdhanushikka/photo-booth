@@ -27,6 +27,9 @@ class Camera:
         self.cv2 = cv2
         backend = cv2.CAP_V4L2 if sys.platform.startswith("linux") else cv2.CAP_ANY
         self.cap = cv2.VideoCapture(config.CAMERA_ID, backend)
+        if backend == cv2.CAP_V4L2:
+            self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+            self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, config.CAMERA_WIDTH)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, config.CAMERA_HEIGHT)
         if not self.cap.isOpened():
@@ -118,9 +121,12 @@ class Button:
         try:
             from smbus2 import SMBus
             self.bus = SMBus(config.BUTTON_I2C_BUS)
-            self.bus.read_byte_data(config.BUTTON_ADDRESS, REG_STATUS)
+            if self.bus.read_byte_data(config.BUTTON_ADDRESS, 0x00) != 0x5D:
+                raise ValueError("Unexpected Qwiic device ID")
             print("Qwiic button found.")
         except Exception as e:
+            if self.bus is not None:
+                self.bus.close()
             self.bus = None
             print(f"Qwiic button not found ({e}). Press Enter in this window to take photos.")
 
@@ -168,8 +174,16 @@ class Printer:
     def _run(self, strip):
         try:
             if self.kind == "funprint":
-                from funprint import FunPrinter
-                FunPrinter(address=config.PRINTER_ADDRESS).print_image(strip, feed=100)
+                if not config.PRINTER_ADDRESS:
+                    raise ValueError("Set BOOTH_PRINTER_ADDRESS to your printer's Bluetooth address")
+                import asyncio
+                from funprint import AsyncFunPrinter
+
+                async def send():
+                    async with AsyncFunPrinter(address=config.PRINTER_ADDRESS, auto_reset_adapter=False) as printer:
+                        await printer.print_image(strip, feed=100)
+
+                asyncio.run(send())
             elif self.kind == "escpos":
                 from escpos.printer import Usb
                 p = Usb(*config.ESCPOS_USB_IDS)

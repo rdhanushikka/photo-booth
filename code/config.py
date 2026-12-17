@@ -1,5 +1,7 @@
 """Settings for the photo booth. Change values here, not in the other files."""
 
+import os
+
 # --- the party ---
 STRIP_TITLE = "WII SPORTS"
 STRIP_SUBTITLE = "BATTLE ROYALE"
@@ -29,7 +31,7 @@ BUTTON_ADDRESS = 0x6F   # SparkFun Qwiic Button default
 PRINTER_KIND = "funprint"   # "funprint" = HUIJUTCHEN pocket printer over Bluetooth
                             # "escpos"   = Sunydog receipt printer over USB
                             # "none"     = do not print, only save the strips
-PRINTER_ADDRESS = None      # Bluetooth address from find_printer.py, or None to search by name
+PRINTER_ADDRESS = os.environ.get("BOOTH_PRINTER_ADDRESS") or None
 PRINT_WIDTH = 384           # dots across 58 mm paper (both printers)
 ESCPOS_USB_IDS = (0x0416, 0x5011)   # GUESS for the Sunydog; check with `lsusb`
 

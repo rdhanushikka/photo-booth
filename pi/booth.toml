@@ -1,0 +1,9 @@
+[preview]
+mirror = true
+fps = 20
+interlace = true
+device = "auto"
+
+[display]
+rotation = 0
+spi_hz = 32000000

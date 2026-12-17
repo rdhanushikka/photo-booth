@@ -37,6 +37,9 @@ Qwiic button wires:
 
 ## Setting up the Pi
 
+For the Pi 5 with the Hosyond display, use [the Pi setup script](../pi/README.md).
+It supports a direct SPI screen with `booth.py --spi`. The original framebuffer setup follows.
+
 ```bash
 sudo raspi-config nonint do_i2c 0
 ```
@@ -55,7 +58,7 @@ Each of these works with the other parts missing.
 
 1. Program only, no hardware: `~/booth-venv/bin/python booth.py --fake-camera --no-printer --auto 1`
 2. Add the webcam: `~/booth-venv/bin/python booth.py --no-printer` and press Enter to take photos
-3. Printer on its own: `~/booth-venv/bin/python find_printer.py`, then `~/booth-venv/bin/python test_print.py`
+3. Run `~/booth-venv/bin/python find_printer.py`. Confirm the printer by switching it off and on between scans. Run `export BOOTH_PRINTER_ADDRESS='your-printer-address'` with its actual address, then `~/booth-venv/bin/python test_print.py` in the same shell.
 4. Everything: `~/booth-venv/bin/python booth.py`
 
 Photos and strips are saved in `captured_photos`, even if the printer fails.
@@ -63,7 +66,7 @@ Photos and strips are saved in `captured_photos`, even if the printer fails.
 ## What has and has not been tested
 
 - Tested on a laptop: the whole press-to-strip sequence with a fake camera and no printer, the strip layout, and the screen's colour conversion.
-- Not tested yet, because it needs the real parts: the webcam, the screen, the Qwiic button and the printer.
+- The Pi 5 preview service has driven the real USB webcam and 3.5-inch screen. The full button-to-print sequence still needs a hardware test.
 
 ## Credits
 

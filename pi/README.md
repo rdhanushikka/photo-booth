@@ -1,0 +1,31 @@
+# Raspberry Pi 5 camera preview
+
+Run commands from the repository root on the Pi as your regular user. Keep the checkout in place, in a path without spaces. The service runs directly from this folder.
+
+## Start the preview on the next boot
+
+1. With power disconnected, fit the Hosyond 3.5-inch display and connect the USB webcam. The screen covers the Qwiic button's physical pins **1, 3, 5 and 6**. Leave the button disconnected until a suitable adapter clears the screen.
+2. Run `./pi/setup.sh stage`. It installs missing packages, enables SPI, updates group access and enables `booth-preview.service`. It disables the recognised legacy `piscreen.service` for the next boot if previously enabled. Running services stay unchanged.
+3. When ready, run `sudo reboot`. Expect a three-second title followed by the live view. Check startup with `journalctl -u booth-preview.service -b`.
+
+The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. After the first full frame, the preview alternates even and odd rows. The target is 20 updates per second at 32 MHz. Set `interlace = false` for full frames or `rotation = 180` to turn the image upside down.
+
+## Check the camera or run the preview by hand
+
+1. Release the webcam and display with `sudo systemctl stop booth-preview.service`.
+2. Run `python3 pi/preview.py --check`. A pass reports 12 webcam frames. This check leaves the display untouched.
+3. Run `python3 pi/preview.py` to check the picture. Press Ctrl+C to stop. For one unmirrored 1080p colour JPEG, run `python3 pi/camera.py`.
+4. Resume the service with `sudo systemctl start booth-preview.service`.
+
+## Try one photo strip without a printer
+
+1. Run `./pi/setup.sh app` to create or update `~/booth-venv`, install the [booth app](../code/README.md) dependencies and enable I²C. Log in again if group access changed.
+2. Run `sudo systemctl stop booth-preview.service` so the app can use the webcam and display.
+3. Run `~/booth-venv/bin/python code/booth.py --spi --no-printer --auto 1`. The app takes three photos without a button press, saves grayscale JPEGs and a PNG strip in `captured_photos/`, then exits.
+4. Run `sudo systemctl start booth-preview.service` to resume the live view.
+
+For Bluetooth printing later, identify your printer with `~/booth-venv/bin/python code/find_printer.py`. Set `BOOTH_PRINTER_ADDRESS` privately in the shell that launches the app. Keep the address out of the repository.
+
+## Restore the previous boot selection
+
+Run `./pi/setup.sh restore` from the same checkout and account. It disables preview startup and re-enables the previous `piscreen.service` if staging disabled it. Running services stay unchanged until reboot. Installed packages, groups and interface settings remain in place.

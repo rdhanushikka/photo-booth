@@ -1,0 +1,70 @@
+"""USB webcam preview and still capture for the Raspberry Pi photo booth."""
+
+import argparse
+import subprocess
+from datetime import datetime
+from pathlib import Path
+
+
+def find_camera():
+    cameras = [p for p in Path("/dev/v4l/by-id").glob("*web_cam_1080p*video-index0") if p.exists()]
+    if not cameras:
+        for node in Path("/sys/class/video4linux").glob("video*"):
+            if (node / "device/driver").resolve().name != "uvcvideo":
+                continue
+            device = Path("/dev") / node.name
+            if device.exists() and (node / "index").read_text().strip() == "0":
+                cameras.append(device)
+    if len(cameras) == 1:
+        return str(cameras[0])
+    if cameras:
+        raise RuntimeError("Multiple webcams found. Select one with --device /dev/videoN.")
+    raise RuntimeError("No USB webcam found. Connect it and check v4l2-ctl --list-devices.")
+
+
+def _input(device, size):
+    return [
+        "ffmpeg", "-nostdin", "-f", "v4l2", "-input_format", "mjpeg",
+        "-video_size", size, "-framerate", "30", "-probesize", "32",
+        "-analyzeduration", "1", "-threads", "1", "-i", str(device),
+    ]
+
+
+def stream_command(device, width, height, fps, mirror=False):
+    filters = [
+        f"fps={fps}",
+        f"crop='min(iw,ih*{width}/{height})':'min(ih,iw*{height}/{width})'",
+        f"scale={width // 2}:{height // 2}:flags=area",
+        "format=gray",
+        "eq=contrast=1.10",
+    ]
+    if mirror:
+        filters.append("hflip")
+    filters.extend([f"scale={width}:{height}:flags=neighbor", "noise=alls=12:allf=t+u"])
+    return _input(device, "640x480") + [
+        "-vf", ",".join(filters), "-pix_fmt", "gray", "-threads", "1",
+        "-f", "rawvideo", "-flush_packets", "1", "pipe:1",
+    ]
+
+
+def capture(device, dest):
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    command = _input(device, "1920x1080") + [
+        "-n", "-ss", "1.5", "-frames:v", "1", "-q:v", "2", "-update", "1", str(dest),
+    ]
+    subprocess.run(command, check=True, timeout=15)
+    if not dest.is_file() or not dest.stat().st_size:
+        raise RuntimeError("No image captured. Check the webcam and its 1920×1080 MJPEG mode.")
+    return dest
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Capture one full-resolution webcam photo.")
+    parser.add_argument("dest", nargs="?", type=Path, default=Path(f"booth-{datetime.now():%Y%m%d-%H%M%S}.jpg"))
+    parser.add_argument("--device", help="Override automatic webcam selection, e.g. /dev/video0")
+    args = parser.parse_args()
+    try:
+        print(capture(args.device or find_camera(), args.dest))
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        raise SystemExit(str(error))

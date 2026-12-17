@@ -1,7 +1,7 @@
 """Lists nearby Bluetooth devices so you can find the pocket printer's address.
 
 Turn the printer on, then run:  python find_printer.py
-Copy the address of the printer into PRINTER_ADDRESS in config.py.
+Set BOOTH_PRINTER_ADDRESS in your shell to the confirmed printer address.
 """
 import asyncio
 
