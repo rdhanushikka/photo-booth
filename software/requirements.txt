@@ -1,6 +1,0 @@
-pillow
-bleak
-python-escpos
-pyusb
-# Bluetooth printing for the HUIJUTCHEN / "Fun Print" pocket printer (MIT licence), the library our friends used:
-funprint @ git+https://github.com/eraldonio/funprint
