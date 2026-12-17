@@ -10,6 +10,8 @@ Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a 
 
 ## Files
 
+For the Raspberry Pi 5 with the 3.5-inch screen, start with [camera preview and startup setup](pi/README.md).
+
 | Folder | File | What it is | Status |
 |---|---|---|---|
 | `laser-cut` | `photo-booth-front-panel.svg` | Front panel version 2, 120 x 310 mm, buttons engraved. Red = cut, blue = engrave. | Ready for a cardboard test. Sized from the measured screen, camera and printer. |
