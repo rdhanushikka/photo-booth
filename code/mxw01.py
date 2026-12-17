@@ -56,11 +56,15 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Print one photo on the configured MXW01")
     parser.add_argument("photo")
+    parser.add_argument("--rotate", action="store_true", help="rotate 90 degrees clockwise before scaling to paper width")
     args = parser.parse_args()
     if config.PRINTER_KIND != "mxw01":
         parser.error("Configure ~/.config/photo-booth/mxw01 and unset BOOTH_PRINTER_ADDRESS")
     with Image.open(args.photo) as photo:
         frame = ImageOps.exif_transpose(photo).convert("L")
+        if args.rotate:
+            frame = frame.transpose(Image.Transpose.ROTATE_270)
         height = max(1, round(frame.height * 384 / frame.width))
         frame = frame.resize((384, height), Image.Resampling.LANCZOS)
+        print(f"Printing {frame.width} x {frame.height} dots", flush=True)
         print_image(config.PRINTER_ADDRESS, ImageOps.autocontrast(frame, cutoff=1))

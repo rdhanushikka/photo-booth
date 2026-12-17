@@ -37,7 +37,7 @@ Run `./pi/setup.sh app` first. This Linux transport uses the Fun Print raster fo
    (umask 077 && echo 'AA:BB:CC:DD:EE:FF' > ~/.config/photo-booth/mxw01)
    ```
 
-3. Print one saved image with `~/booth-venv/bin/python code/mxw01.py path/to/photo.jpg`. The live preview can stay on for this.
+3. Print one saved image with `~/booth-venv/bin/python code/mxw01.py path/to/photo.jpg`. Add `--rotate` to turn it 90° clockwise before scaling. A 16:9 photo then prints at 384 × 683 dots, with its long edge along the roll. The live preview can stay on.
 4. To run the three-photo booth, stop the preview service as above and run `~/booth-venv/bin/python code/booth.py --spi`. Press Enter if the button is disconnected. Resume the preview service after exiting.
 
 ## Restore the previous boot selection
