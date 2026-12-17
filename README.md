@@ -12,7 +12,7 @@ Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a 
 |---|---|---|---|
 | `laser-cut` | `photo-booth-front-panel.svg` | Front panel, 120 x 290 mm. Red = cut, blue = engrave. | Ready. Screen window is a typical size, not measured. |
 | `3d-print` | `photo-booth-nut-fit-test.stl` | Test block with three M3 nut pockets (5.6, 5.8, 6.0 mm). Cut corner marks the 5.6 end. Print 1, first. | Ready |
-| `3d-print` | `photo-booth-shelf-ledge.stl` | Ledge the printer shelf rests on. Print 2. | Ready. Nut pocket (5.8 mm) is a guess until the test piece is tried. |
+| `3d-print` | `photo-booth-shelf-ledge.stl` | Ledge the printer shelf rests on. Print 2. | Ready. Nut pocket is 5.6 mm, chosen from the test piece. |
 | `laser-cut` | `photo-booth-front-panel-button-holes.svg` | Same panel, but the arrow pad and three small buttons are cut out so printed buttons sit in the holes. | Ready, with the same open points as the panel above. |
 | `3d-print` | `photo-booth-arrow-pad-button.stl` | Placeholder arrow pad that sits in its hole. Flange glues to the back of the panel. Print 1. | Ready. Made for a 2 mm panel. |
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |

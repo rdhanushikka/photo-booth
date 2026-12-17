@@ -1,11 +1,11 @@
 # Photo booth printed parts that need no measurement of a bought part.
 import math, os, subprocess
 import cadquery as cq
-D = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "3d-print")
 
 # ---- parameters (mm) ----
 M3_HOLE   = 3.4    # datasheet: M3 screw is 3.0, +0.4 so it slides through
-NUT_AF    = 5.8    # GUESS until the test piece is tried: M3 nut is 5.5 across flats (datasheet) + 0.3
+NUT_AF    = 5.6    # MEASURED by test print 2026-12-16: the 5.6 pocket holds an M3 nut without glue (5.8 is looser)
 NUT_DEEP  = 3.0    # datasheet: M3 nut is 2.4 thick, pocket a little deeper
 # shelf ledge
 L_LEN, L_TALL, L_THK = 60.0, 24.0, 8.0     # design choice
@@ -42,6 +42,5 @@ for name, shape in (("shelf-ledge", ledge()), ("nut-fit-test", nut_test())):
     s = shape.val()
     bb = s.BoundingBox()
     cq.exporters.export(shape, os.path.join(D, f"photo-booth-{name}.stl"), tolerance=0.01, angularTolerance=0.1)
-    cq.exporters.export(shape, os.path.join(D, f"{name}.svg"), opt={"width": 700, "height": 500, "projectionDir": (1.2, -1.6, 1.4), "showAxes": False, "showHidden": False})
     print(name, "valid", s.isValid(), "solids", len(shape.solids().vals()), "volume mm3 %.0f" % s.Volume(),
           "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin)
