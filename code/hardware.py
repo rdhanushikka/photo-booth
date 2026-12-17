@@ -160,6 +160,31 @@ class Printer:
         self.kind = kind or config.PRINTER_KIND
         self.thread = None
         self.error = None
+        self.next_probe = 0
+        self.probe = None
+        self.online = None
+
+    def keep_alive(self, now):
+        if self.kind != "mxw01" or now < self.next_probe or self.busy():
+            return
+        if self.probe and self.probe.is_alive():
+            return
+        self.next_probe = now + 30
+        self.probe = threading.Thread(target=self._check_status, daemon=True)
+        self.probe.start()
+
+    def _check_status(self):
+        try:
+            from mxw01 import check_status
+            if not check_status(config.PRINTER_ADDRESS):
+                return
+            if not self.online:
+                print("MXW01 keepalive connected", flush=True)
+            self.online = True
+        except Exception as exc:
+            if self.online is not False:
+                print("MXW01 keepalive unavailable, retrying:", exc, flush=True)
+            self.online = False
 
     def busy(self):
         return self.thread is not None and self.thread.is_alive()

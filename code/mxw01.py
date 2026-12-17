@@ -1,11 +1,14 @@
 """Direct Linux BLE transport for the MXW01 with AE01/AE03 handles 10/15."""
 
+from contextlib import contextmanager
 import ctypes
+import fcntl
 import os
 import socket
 import struct
 import time
 
+import config
 from funprint.client import Command, make_command, prepare_image
 
 
@@ -51,10 +54,33 @@ def wait_for(sock, command, timeout):
                 return packet[9:9 + size]
 
 
+@contextmanager
+def session(address, *, probe=False):
+    with config.MXW01_FILE.open("rb") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (fcntl.LOCK_NB if probe else 0))
+        except BlockingIOError:
+            yield None
+            return
+        with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP) as sock:
+            if probe:
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDTIMEO, struct.pack("@ll", 4, 0))
+            connect(sock, address)
+            yield sock
+
+
+def check_status(address):
+    with session(address, probe=True) as sock:
+        if sock is None:
+            return False
+        sock.send(struct.pack("<BH", 0x52, 10) + bytes(make_command(Command.GET_STATUS, [0])))
+        wait_for(sock, Command.GET_STATUS, 3)
+        return True
+
+
 def print_image(address, image):
     data, rows = prepare_image(image, feed_lines=100, dither="floyd", face_focus=False)
-    with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP) as sock:
-        connect(sock, address)
+    with session(address) as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
 
         def write(handle, payload):
@@ -79,8 +105,6 @@ if __name__ == "__main__":
     import argparse
 
     from PIL import Image, ImageOps
-
-    import config
 
     parser = argparse.ArgumentParser(description="Print one photo on the configured MXW01")
     parser.add_argument("photo")

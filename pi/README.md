@@ -49,6 +49,8 @@ Run `./pi/setup.sh app` first. This Linux transport uses the Fun Print raster fo
 3. Print one saved image with `~/booth-venv/bin/python code/mxw01.py path/to/photo.jpg`. Add `--rotate` to turn it 90° clockwise before scaling. A 16:9 photo then prints at 384 × 683 dots, with its long edge along the roll. The live preview can stay on.
 4. To run the three-photo booth, stop the preview service as above and run `~/booth-venv/bin/python code/booth.py --spi`. Press Enter if the button is disconnected. Resume the preview service after exiting.
 
+The booth requests MXW01 status over Bluetooth every 30 seconds while the preview is idle. This uses battery but sends no paper feed or print commands. If the printer powers off, turn it back on. The booth retries automatically.
+
 ## Restore the previous boot selection
 
 Run `./pi/setup.sh restore` from the same checkout and account. It disables preview startup and re-enables the previous `piscreen.service` if staging disabled it. Running services stay unchanged until reboot. Installed packages, groups and interface settings remain in place.

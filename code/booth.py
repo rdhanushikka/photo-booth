@@ -122,6 +122,8 @@ def run(args, screen, tapped=None):
                 if new_press:
                     print("Starting photo strip", flush=True)
                     photos, state, t0 = [], "READY", now
+                else:
+                    printer.keep_alive(now)
 
             elif state == "READY":
                 button.led(255 if int(elapsed * 4) % 2 else 0)
