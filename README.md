@@ -12,7 +12,8 @@ Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a 
 |---|---|---|---|
 | `laser-cut` | `photo-booth-front-panel.svg` | Front panel version 2, 120 x 310 mm, buttons engraved. Red = cut, blue = engrave. | Ready for a cardboard test. Sized from the measured screen, camera and printer. |
 | `3d-print` | `photo-booth-nut-fit-test.stl` | Test block with three M3 nut pockets (5.6, 5.8, 6.0 mm). Cut corner marks the 5.6 end. Print 1, first. | Ready |
-| `3d-print` | `photo-booth-shelf-ledge.stl` | Ledge the printer shelf rests on. Print 2. | Ready. Nut pocket is 5.6 mm, chosen from the test piece. |
+| `3d-print` | `photo-booth-shelf-ledge.stl` | Ledge for a printer shelf. | Not needed for the square pocket printer, which stands on the floor of the box. Kept in case the other printer is used. |
+| `3d-print` | `photo-booth-camera-holder.stl` | Collar that glues to the back of the front panel around the lens hole. The webcam pushes in from behind; a zip tie or rubber band through the two side slots holds it. Print 1. | Ready. Sized from a ruler measurement of the webcam (70 x 25 x 20 mm). |
 | `laser-cut` | `photo-booth-front-panel-button-holes.svg` | Same panel, but the arrow pad and three small buttons are cut out so printed buttons sit in the holes. | Ready for a cardboard test. |
 | `3d-print` | `photo-booth-arrow-pad-button.stl` | Placeholder arrow pad that sits in its hole. Flange glues to the back of the panel. Print 1. | Ready. Made for a 2 mm panel. |
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |
