@@ -30,7 +30,7 @@ def shutter(rotation):
                 vertical, horizontal = read(0xD0), read(0x90)
                 if rotation == 180:
                     vertical = 4095 - vertical
-                if 100 < vertical < 1160 and 1050 < horizontal < 3050 and read(0xB0) >= 60:
+                if 100 < vertical < 880 and 100 < horizontal < 4000 and read(0xB0) >= 60:
                     tapped.set()
                     armed = False
 

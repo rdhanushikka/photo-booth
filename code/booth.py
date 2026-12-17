@@ -32,16 +32,6 @@ def banner(img, text, size=28):
     return img
 
 
-def shutter_button(img):
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((131, 248, 349, 311), radius=32, fill="black", outline="white", width=3)
-    d.rounded_rectangle((153, 269, 189, 293), radius=5, fill="white")
-    d.rectangle((163, 264, 178, 271), fill="white")
-    d.ellipse((161, 271, 181, 291), fill="black", outline="white", width=2)
-    d.text((263, 279), "Tap to start", font=font(20), fill="white", anchor="mm")
-    return img
-
-
 def big_number(img, n):
     d = ImageDraw.Draw(img)
     d.ellipse((W // 2 - 70, H // 2 - 70, W // 2 + 70, H // 2 + 70), fill=(255, 255, 255), outline=(0, 0, 0), width=6)
@@ -128,8 +118,7 @@ def run(args, screen, tapped=None):
 
             if state == "LIVE":
                 button.led(255 if int(elapsed * 1.5) % 2 else 40)       # slow "press me" pulse
-                live = preview(photo)
-                screen.show(shutter_button(live) if tapped else banner(live, "Press A for photos!"))
+                screen.show(banner(preview(photo), "Press A for photos!"))
                 if new_press:
                     print("Starting photo strip", flush=True)
                     photos, state, t0 = [], "READY", now
