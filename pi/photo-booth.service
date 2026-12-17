@@ -1,0 +1,19 @@
+[Unit]
+Description=Touchscreen photo booth with wireless shutter and thermal printer
+Wants=bluetooth.service
+After=bluetooth.service network.target
+Conflicts=booth-preview.service booth-full.service
+After=booth-preview.service booth-full.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/photo-booth
+EnvironmentFile=/home/pi/.config/photo-booth/peer.env
+ExecStart=/home/pi/booth-venv/bin/python -u code/booth.py --spi --touch --remote ${PEER}
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -6,6 +6,7 @@ Stop with Ctrl+C.
 Try it without hardware:  python booth.py --fake-camera --no-printer --auto 1
 """
 import argparse
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -50,13 +51,47 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fake-camera", action="store_true", help="use a test pattern, no webcam needed")
     ap.add_argument("--no-printer", action="store_true", help="save strips but do not print")
+    ap.add_argument("--spi", action="store_true", help="drive the Pi 5's 3.5 inch SPI panel directly")
+    ap.add_argument("--touch", action="store_true", help="use the SPI touchscreen shutter")
+    ap.add_argument("--remote", metavar="IP", help="accept signed presses from this button Pi")
     ap.add_argument("--auto", type=int, default=0, help="take this many strips without a button press, then stop")
     args = ap.parse_args()
 
+    if args.touch and not args.spi:
+        ap.error("--touch requires --spi")
+    if args.spi:
+        import tomllib
+        pi_dir = Path(__file__).resolve().parents[1] / "pi"
+        sys.path.insert(0, str(pi_dir))
+        from camera import find_camera
+        from display import panel
+        from preview import SpiScreen
+
+        settings = tomllib.loads((pi_dir / "booth.toml").read_text())
+        config.MIRROR_PREVIEW = settings["preview"]["mirror"]
+        if not args.fake_camera:
+            device = settings["preview"]["device"]
+            config.CAMERA_ID = find_camera() if device == "auto" else device
+        with panel(**settings["display"]) as send_frame:
+            screen = SpiScreen(send_frame)
+            if args.touch:
+                from touch import shutter
+                with shutter(settings["display"]["rotation"]) as tapped:
+                    run(args, screen, tapped)
+            else:
+                run(args, screen)
+    else:
+        run(args, Screen())
+
+
+def run(args, screen, tapped=None):
     photo_dir = Path(config.PHOTO_DIR)
     photo_dir.mkdir(exist_ok=True)
     camera = Camera(fake=args.fake_camera)
-    screen = Screen()
+    remote = None
+    if args.remote:
+        from remote import Receiver
+        remote = Receiver(args.remote)
     button = Button()
     printer = Printer("none" if args.no_printer else None)
 
@@ -73,6 +108,10 @@ def main():
             elapsed = now - t0
             pressed = button.pressed()
             new_press = pressed and not was_pressed
+            if tapped and tapped():
+                new_press = True
+            if remote and remote.poll(state == "LIVE"):
+                new_press = True
             was_pressed = pressed
             if args.auto and state == "LIVE" and elapsed > 0.2:
                 new_press = True
@@ -81,6 +120,7 @@ def main():
                 button.led(255 if int(elapsed * 1.5) % 2 else 40)       # slow "press me" pulse
                 screen.show(banner(preview(photo), "Press A for photos!"))
                 if new_press:
+                    print("Starting photo strip", flush=True)
                     photos, state, t0 = [], "READY", now
 
             elif state == "READY":
@@ -95,8 +135,10 @@ def main():
                     button.led(255 if int(elapsed * (8 if n == 1 else 4)) % 2 else 0)
                     screen.show(banner(big_number(preview(photo), n), f"Photo {len(photos) + 1} of {config.PHOTOS_PER_STRIP}"))
                 else:
+                    if args.spi:
+                        photo = photo.convert("L")
                     photos.append(photo)
-                    last = preview(photo)
+                    last = preview(photo).convert("RGB")
                     photo.save(photo_dir / f"photo_{datetime.now():%Y%m%d_%H%M%S_%f}.jpg", quality=92)
                     button.led(255)
                     screen.show(Image.new("RGB", (W, H), (255, 255, 255)))
@@ -115,12 +157,16 @@ def main():
                     else:
                         strip = build_strip(photos)
                         strip.save(photo_dir / f"strip_{datetime.now():%Y%m%d_%H%M%S}.png")
+                        print("Strip saved", flush=True)
                         printer.print_strip(strip)
                         state, t0 = "PRINTING", now
 
             elif state == "PRINTING":
                 dots = "." * (1 + int(elapsed * 2) % 3)
-                screen.show(message("Printing" + dots, "Grab your strip below"))
+                if printer.kind == "none":
+                    screen.show(message("Photos saved!", "Ready for the next round"))
+                else:
+                    screen.show(message("Printing" + dots, "Grab your strip below"))
                 if not printer.busy() and elapsed >= 2:
                     if printer.error:
                         screen.show(message("Printer is napping", "Your photos are saved!", (110, 40, 40)))
@@ -130,10 +176,13 @@ def main():
                         break
                     state, t0 = "LIVE", time.monotonic()
 
-            time.sleep(0.03)
+            if not args.spi or state == "FLASH":
+                time.sleep(0.03)
     except KeyboardInterrupt:
         print("\nPhoto booth stopped.")
     finally:
+        if remote:
+            remote.sock.close()
         camera.close()
         button.led(0)
 

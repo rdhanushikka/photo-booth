@@ -1,0 +1,19 @@
+[Unit]
+Description=Wireless Qwiic shutter
+Wants=network-online.target
+After=network-online.target systemd-modules-load.service
+Conflicts=shutter-node.service
+After=shutter-node.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/photo-booth
+EnvironmentFile=/home/pi/.config/photo-booth/peer.env
+ExecStart=/usr/bin/python3 -u code/remote.py ${PEER}
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
