@@ -8,7 +8,7 @@ Run commands from the repository root on the Pi as your regular user. Keep the c
 2. Run `./pi/setup.sh stage`. It installs missing packages, enables SPI, updates group access and enables `booth-preview.service`. It disables the recognised legacy `piscreen.service` for the next boot if previously enabled. Running services stay unchanged.
 3. When ready, run `sudo reboot`. Expect a three-second title followed by the live view. Check startup with `journalctl -u booth-preview.service -b`.
 
-The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. After the first full frame, the preview alternates even and odd rows. The target is 20 updates per second at 32 MHz. Set `interlace = false` for full frames or `rotation = 180` to turn the image upside down.
+The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. The booth decodes the 720p webcam feed in a separate FFmpeg process and displays the newest frame. Each refresh sends the entire moving picture in one contiguous region. The static shutter banner is redrawn when entering live view. Set `rotation = 180` to turn the image upside down.
 
 ## Check the camera or run the preview by hand
 

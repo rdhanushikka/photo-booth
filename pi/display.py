@@ -36,24 +36,14 @@ def panel(rotation, spi_hz):
         if params:
             spi.writebytes([byte for value in params for byte in (0, value)])
 
-    def show(frame, field=None):
-        if len(frame) != FRAME_BYTES:
+    def show(frame, rows=HEIGHT):
+        if len(frame) != FRAME_BYTES or not 1 <= rows <= HEIGHT:
             raise ValueError("Expected one 480 × 320 frame")
         command(0x2A, (0, 0, 1, 0xDF))
-        if field is not None:
-            pixels = memoryview(frame)
-            for row in range(field, HEIGHT, 2):
-                hi, lo = divmod(row, 256)
-                command(0x2B, (hi, lo, hi, lo))
-                command(0x2C)
-                spi.max_speed_hz = spi_hz
-                offset = row * WIDTH * 2
-                spi.writebytes2(pixels[offset:offset + WIDTH * 2])
-            return
-        command(0x2B, (0, 0, 1, 0x3F))
+        command(0x2B, (0, 0, *divmod(rows - 1, 256)))
         command(0x2C)
         spi.max_speed_hz = spi_hz
-        spi.writebytes2(frame)
+        spi.writebytes2(memoryview(frame)[:rows * WIDTH * 2])
 
     try:
         spi.open(0, 0)

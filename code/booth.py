@@ -18,6 +18,7 @@ from hardware import Button, Camera, Printer, Screen
 from strip import build_strip, font
 
 W, H = config.SCREEN_WIDTH, config.SCREEN_HEIGHT
+BANNER_HEIGHT = 46
 
 
 def preview(photo, fast=False):
@@ -25,14 +26,14 @@ def preview(photo, fast=False):
         small = ImageOps.fit(photo.convert("L"), (W // 2, H // 2), method=Image.Resampling.BILINEAR)
         img = small.resize((W, H), Image.Resampling.NEAREST).convert("RGB")
     else:
-        img = ImageOps.fit(photo, (W, H))
+        img = ImageOps.fit(photo, (W, H)).convert("RGB")
     return ImageOps.mirror(img) if config.MIRROR_PREVIEW else img
 
 
 def banner(img, text, size=28):
     d = ImageDraw.Draw(img)
-    d.rectangle((0, H - 46, W, H), fill=(0, 0, 0))
-    d.text((W // 2, H - 23), text, font=font(size), fill=(255, 255, 255), anchor="mm")
+    d.rectangle((0, H - BANNER_HEIGHT, W, H), fill=(0, 0, 0))
+    d.text((W // 2, H - BANNER_HEIGHT // 2), text, font=font(size), fill=(255, 255, 255), anchor="mm")
     return img
 
 
@@ -77,7 +78,7 @@ def main():
             device = settings["preview"]["device"]
             config.CAMERA_ID = find_camera() if device == "auto" else device
         with panel(**settings["display"]) as send_frame:
-            screen = SpiScreen(send_frame, settings["preview"]["interlace"])
+            screen = SpiScreen(send_frame, H - BANNER_HEIGHT)
             if args.touch:
                 from touch import shutter
                 with shutter(settings["display"]["rotation"]) as tapped:
@@ -91,7 +92,11 @@ def main():
 def run(args, screen, tapped=None):
     photo_dir = Path(config.PHOTO_DIR)
     photo_dir.mkdir(exist_ok=True)
-    camera = Camera(fake=args.fake_camera)
+    if args.spi and not args.fake_camera:
+        from preview import LiveCamera
+        camera = LiveCamera(config.CAMERA_ID, config.CAMERA_WIDTH, config.CAMERA_HEIGHT)
+    else:
+        camera = Camera(fake=args.fake_camera)
     remote = None
     if args.remote:
         from remote import Receiver

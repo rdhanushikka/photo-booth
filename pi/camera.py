@@ -30,6 +30,13 @@ def _input(device, size):
     ]
 
 
+def gray_command(device, width, height):
+    return _input(device, f"{width}x{height}") + [
+        "-loglevel", "error", "-pix_fmt", "gray", "-threads", "1",
+        "-fps_mode", "passthrough", "-f", "rawvideo", "pipe:1",
+    ]
+
+
 def stream_command(device, width, height, fps, mirror=False):
     filters = [
         f"fps={fps}",
