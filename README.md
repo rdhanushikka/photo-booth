@@ -17,14 +17,14 @@ For the Raspberry Pi 5 with the 3.5-inch screen, start with [camera preview and 
 | `laser-cut` | `photo-booth-front-panel.svg` | Front panel version 2, 120 x 310 mm, buttons engraved. Red = cut, blue = engrave. | Ready for a cardboard test. Sized from the measured screen, camera and printer. |
 | `3d-print` | `photo-booth-nut-fit-test.stl` | Test block with three M3 nut pockets (5.6, 5.8, 6.0 mm). Cut corner marks the 5.6 end. Print 1, first. | Ready |
 | `3d-print` | `photo-booth-shelf-ledge.stl` | Ledge for a printer shelf. | Not needed for the square pocket printer, which stands on the floor of the box. Kept in case the other printer is used. |
-| `3d-print` | `photo-booth-camera-holder.stl` | Collar that glues to the back of the front panel around the lens hole. The webcam pushes in from behind; a zip tie or rubber band through the two side slots holds it. Print 1. | Ready. Sized from a ruler measurement of the webcam (70 x 25 x 20 mm). |
+| `3d-print` | `photo-booth-camera-holder-v4-loops.stl` | Camera holder, current version. Glues to the back of the front panel around the lens hole. Pocket 70.5 x 25.5 mm. A zip tie or string passes under the closed loop on each short wall and over the back of the camera. Print 1, flat rim down, no supports. | Ready, not printed yet. (The other `camera-holder` files are older versions: side slits the camera blocks, or open hooks.) |
 | `laser-cut` | `photo-booth-front-panel-button-holes.svg` | Same panel, but the arrow pad and three small buttons are cut out so printed buttons sit in the holes. | Ready for a cardboard test. |
 | `3d-print` | `photo-booth-arrow-pad-button.stl` | Placeholder arrow pad that sits in its hole. Flange glues to the back of the panel. Print 1. | Ready. Made for a 2 mm panel. |
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |
 | `code` | | The booth program for the Raspberry Pi. See `code/README.md`. | Written. Tested without hardware only. |
 | `3d-print` | `photo-booth-a-button-cap.stl` | The big "A" cap. Pokes through the 30 mm hole from behind. Print 1. | Ready, from best guesses. |
-| `3d-print` | `photo-booth-a-button-cup.stl` | Cup that glues behind the panel and holds the Qwiic button board. Print 1. | Ready, from best guesses. The button's height (11 mm) is a guess. The board pocket is 27 mm, 1 mm spare on every side. |
-| `3d-print` | `photo-booth-a-button-shim.stl` | 1 mm spacer that goes in the cup in front of the board. Print 4; use as many as needed. | Ready |
+| `3d-print` | `photo-booth-a-button-cup.stl` | Cup, version 2. Glues behind the panel and holds the Qwiic button board on four corner pads, with room and two slots for the plug and cable. Print 1, **wide rim on the bed, supports OFF**. | Ready, not printed yet. The button's height (11 mm) is still a guess. |
+| `3d-print` | `photo-booth-a-button-shim.stl` | 1 mm C-shaped spacer half. Two halves sit on the cup's corner pads in front of the board. Print 4 only if the button is held pressed. | Ready |
 | `pictures` | | Drawings of the design | |
 | `scripts` | | The Python scripts that made the files above | |
 
