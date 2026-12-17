@@ -173,7 +173,10 @@ class Printer:
 
     def _run(self, strip):
         try:
-            if self.kind == "funprint":
+            if self.kind == "mxw01":
+                from mxw01 import print_image
+                print_image(config.PRINTER_ADDRESS, strip)
+            elif self.kind == "funprint":
                 if not config.PRINTER_ADDRESS:
                     raise ValueError("Set BOOTH_PRINTER_ADDRESS to your printer's Bluetooth address")
                 import asyncio

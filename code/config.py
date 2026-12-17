@@ -1,6 +1,7 @@
 """Settings for the photo booth. Change values here, not in the other files."""
 
 import os
+from pathlib import Path
 
 # --- the party ---
 STRIP_TITLE = "WII SPORTS"
@@ -32,6 +33,10 @@ PRINTER_KIND = "funprint"   # "funprint" = HUIJUTCHEN pocket printer over Blueto
                             # "escpos"   = Sunydog receipt printer over USB
                             # "none"     = do not print, only save the strips
 PRINTER_ADDRESS = os.environ.get("BOOTH_PRINTER_ADDRESS") or None
+MXW01_FILE = Path.home() / ".config/photo-booth/mxw01"
+if PRINTER_KIND == "funprint" and not PRINTER_ADDRESS and MXW01_FILE.is_file():
+    PRINTER_KIND = "mxw01"
+    PRINTER_ADDRESS = MXW01_FILE.read_text().strip()
 PRINT_WIDTH = 384           # dots across 58 mm paper (both printers)
 ESCPOS_USB_IDS = (0x0416, 0x5011)   # GUESS for the Sunydog; check with `lsusb`
 

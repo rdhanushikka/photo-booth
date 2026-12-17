@@ -1,0 +1,66 @@
+"""Direct Linux BLE transport for the MXW01 with AE01/AE03 handles 10/15."""
+
+import ctypes
+import os
+import socket
+import struct
+import time
+
+from funprint.client import Command, make_command, prepare_image
+
+
+def connect(sock, address):
+    # Python 3.11's L2CAP tuple lacks the LE address type and fixed ATT channel.
+    libc = ctypes.CDLL(None, use_errno=True)
+    peer = bytes.fromhex(address.replace(":", ""))
+    if len(peer) != 6 or not any(peer):
+        raise ValueError("Invalid MXW01 Bluetooth address")
+    for call, mac in [(libc.bind, bytes(6)), (libc.connect, peer[::-1])]:
+        addr = struct.pack("<HH6sHBx", socket.AF_BLUETOOTH, 0, mac, 4, 1)
+        if call(sock.fileno(), addr, len(addr)) != 0:
+            err = ctypes.get_errno()
+            raise OSError(err, os.strerror(err))
+
+    sock.settimeout(6)
+    sock.send(bytes([2, 123, 0]))
+    reply = sock.recv(256)
+    if len(reply) != 3 or reply[0] != 3 or int.from_bytes(reply[1:], "little") < 27:
+        raise ConnectionError("MXW01 rejected the required packet size")
+
+
+def print_image(address, image):
+    data, rows = prepare_image(image, feed_lines=100, dither="floyd", face_focus=False)
+    with socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP) as sock:
+        connect(sock, address)
+
+        def write(handle, payload):
+            sock.send(struct.pack("<BH", 0x52, handle) + bytes(payload))
+
+        write(10, make_command(Command.INIT, [0]))
+        time.sleep(0.1)
+        write(10, make_command(Command.PRINT_REQUEST, [rows & 255, rows >> 8, 48, 0]))
+        time.sleep(0.1)
+        for i in range(0, len(data), 24):
+            write(15, data[i:i + 24])
+            time.sleep(0.008)
+        write(10, make_command(Command.FLUSH, [0]))
+        time.sleep(4)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    from PIL import Image, ImageOps
+
+    import config
+
+    parser = argparse.ArgumentParser(description="Print one photo on the configured MXW01")
+    parser.add_argument("photo")
+    args = parser.parse_args()
+    if config.PRINTER_KIND != "mxw01":
+        parser.error("Configure ~/.config/photo-booth/mxw01 and unset BOOTH_PRINTER_ADDRESS")
+    with Image.open(args.photo) as photo:
+        frame = ImageOps.exif_transpose(photo).convert("L")
+        height = max(1, round(frame.height * 384 / frame.width))
+        frame = frame.resize((384, height), Image.Resampling.LANCZOS)
+        print_image(config.PRINTER_ADDRESS, ImageOps.autocontrast(frame, cutoff=1))

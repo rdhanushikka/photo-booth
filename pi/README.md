@@ -24,7 +24,21 @@ The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver.
 3. Run `~/booth-venv/bin/python code/booth.py --spi --no-printer --auto 1`. The app takes three photos without a button press, saves grayscale JPEGs and a PNG strip in `captured_photos/`, then exits.
 4. Run `sudo systemctl start booth-preview.service` to resume the live view.
 
-For Bluetooth printing later, identify your printer with `~/booth-venv/bin/python code/find_printer.py`. Set `BOOTH_PRINTER_ADDRESS` privately in the shell that launches the app. Keep the address out of the repository.
+## Print on the MXW01
+
+Run `./pi/setup.sh app` first. This Linux transport uses the Fun Print raster format and the MXW01's AE01 and AE03 handles 0x000a and 0x000f. Only use it on a matching printer.
+
+1. Turn on the printer, close the phone app and run `~/booth-venv/bin/python code/find_printer.py`. Confirm the MXW01 address by switching the printer off and on between scans.
+2. Save its address once outside the checkout, replacing the example below. The generic Fun Print driver takes precedence if `BOOTH_PRINTER_ADDRESS` is set.
+
+   ```bash
+   unset BOOTH_PRINTER_ADDRESS
+   mkdir -p ~/.config/photo-booth
+   (umask 077 && echo 'AA:BB:CC:DD:EE:FF' > ~/.config/photo-booth/mxw01)
+   ```
+
+3. Print one saved image with `~/booth-venv/bin/python code/mxw01.py path/to/photo.jpg`. The live preview can stay on for this.
+4. To run the three-photo booth, stop the preview service as above and run `~/booth-venv/bin/python code/booth.py --spi`. Press Enter if the button is disconnected. Resume the preview service after exiting.
 
 ## Restore the previous boot selection
 
