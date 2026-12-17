@@ -18,18 +18,24 @@ FW, FH = OW + 2 * FL_SIDE, OH + 2 * FL_TB              # flange outside
 flange = cq.Workplane("XY").rect(FW, FH).extrude(FL_T).edges("|Z").fillet(3)
 collar = cq.Workplane("XY").rect(OW, OH).extrude(COLLAR_H)
 part = flange.union(collar).cut(cq.Workplane("XY", origin=(0, 0, -1)).rect(PW, PH).extrude(COLLAR_H + 2))
-# v3: the side slits are gone (the camera blocked them, user spotted it). Instead each short wall has a wedge-shaped
-# hook on its OUTSIDE. A rubber band stretches from one hook, over the back of the camera, to the other hook.
-# The wedge's underside slopes at 45 degrees, so it prints rim-down without supports.
-HOOK_OUT, HOOK_W = 5.0, 8.0              # how far the hook sticks out of the wall, and its width
+# v4: closed loops. v1/v2 had side slits the camera blocked; v3 had open wedge hooks the user judged a rubber band
+# would slip off. Now each short wall has a closed loop on its OUTSIDE: two cheeks standing on the rim, with a bar
+# bridging between them 3 mm away from the wall. A zip tie or string goes under each bar and over the camera's back.
+# A closed loop cannot let go. Prints rim-down with no supports: the bar is a 10 mm bridge between the cheeks.
+LOOP_OUT, LOOP_GAP = 6.0, 3.0            # how far the loop stands out of the wall; free gap between wall and bar
+BAR_W, CHEEK_T = 10.0, 2.0               # opening width for the tie; cheek thickness
+BAR_Z0, BAR_Z1 = 8.0, 11.5               # the bar, measured up from the panel
+def bx(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(abs(x1 - x0), y1 - y0, z1 - z0, centered=False).translate((min(x0, x1), y0, z0))
 for sx in (1, -1):
-    x0 = sx * (OW / 2 - 0.2)
-    pts = [(x0, COLLAR_H - HOOK_OUT - 1.5), (x0 + sx * (HOOK_OUT + 0.2), COLLAR_H - 1.5), (x0 + sx * (HOOK_OUT + 0.2), COLLAR_H), (x0, COLLAR_H)]
-    hook = cq.Workplane("XZ", origin=(0, HOOK_W / 2, 0)).polyline(pts).close().extrude(HOOK_W)
-    part = part.union(hook)
+    w = sx * (OW / 2 - 0.2)
+    for sy in (1, -1):
+        y0, y1 = sorted((sy * BAR_W / 2, sy * (BAR_W / 2 + CHEEK_T)))
+        part = part.union(bx(w, sx * (OW / 2 + LOOP_OUT), y0, y1, 0, COLLAR_H))
+    part = part.union(bx(sx * (OW / 2 + LOOP_GAP), sx * (OW / 2 + LOOP_OUT), -BAR_W / 2 - 0.2, BAR_W / 2 + 0.2, BAR_Z0, BAR_Z1))
 
 s = part.val(); bb = s.BoundingBox()
-cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v3-hooks.stl"), tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v4-loops.stl"), tolerance=0.01, angularTolerance=0.1)
 cam = cq.Workplane("XY").box(CAM_W, CAM_H, CAM_D, centered=(True, True, False))
 clash = part.intersect(cam).val().Volume() if part.intersect(cam).vals() else 0.0
 print("valid", s.isValid(), "solids", len(part.solids().vals()), "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin, "volume %.0f mm3" % s.Volume())
