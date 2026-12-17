@@ -9,7 +9,7 @@ CAM_W, CAM_H, CAM_D = 70.0, 25.0, 20.0   # MEASURED by ruler (so +/- 1 mm): webc
 # First print (pocket 71.5 x 26.5) was too loose. User asked: height 1 mm less; width by judgement (also 0.9 less).
 CLEAR_W, CLEAR_H = 0.25, 0.25            # gap per side: user asked for 1 mm off both width and height of the first print
 WALL, COLLAR_H = 2.0, 12.0               # design choice: collar wall, and how far it stands off the panel
-FL_SIDE, FL_TB, FL_T = 8.0, 6.0, 1.6     # glue flange: width at the sides, at top/bottom, thickness
+FL_SIDE, FL_TB, FL_T = 11.0, 6.0, 1.6    # glue flange: width at the sides, at top/bottom, thickness
 SLOT_W, SLOT_Z0, SLOT_Z1 = 10.0, 5.0, 9.0  # tie slots through the two short walls
 PW, PH = CAM_W + 2 * CLEAR_W, CAM_H + 2 * CLEAR_H          # pocket
 OW, OH = PW + 2 * WALL, PH + 2 * WALL                  # collar outside
@@ -18,24 +18,24 @@ FW, FH = OW + 2 * FL_SIDE, OH + 2 * FL_TB              # flange outside
 flange = cq.Workplane("XY").rect(FW, FH).extrude(FL_T).edges("|Z").fillet(3)
 collar = cq.Workplane("XY").rect(OW, OH).extrude(COLLAR_H)
 part = flange.union(collar).cut(cq.Workplane("XY", origin=(0, 0, -1)).rect(PW, PH).extrude(COLLAR_H + 2))
-# v4: closed loops. v1/v2 had side slits the camera blocked; v3 had open wedge hooks the user judged a rubber band
-# would slip off. Now each short wall has a closed loop on its OUTSIDE: two cheeks standing on the rim, with a bar
-# bridging between them 3 mm away from the wall. A zip tie or string goes under each bar and over the camera's back.
-# A closed loop cannot let go. Prints rim-down with no supports: the bar is a 10 mm bridge between the cheeks.
-LOOP_OUT, LOOP_GAP = 6.0, 3.0            # how far the loop stands out of the wall; free gap between wall and bar
-BAR_W, CHEEK_T = 10.0, 2.0               # opening width for the tie; cheek thickness
-BAR_Z0, BAR_Z1 = 8.0, 11.5               # the bar, measured up from the panel
-def bx(x0, x1, y0, y1, z0, z1):
-    return cq.Workplane("XY").box(abs(x1 - x0), y1 - y0, z1 - z0, centered=False).translate((min(x0, x1), y0, z0))
+# v5: mushroom pegs, because the user wants something that takes a LOOP (a rubber band).
+# History: v1/v2 side slits (camera blocked them); v3 open wedge hooks (band would slip); v4 closed loops (cannot take a
+# closed band, user disliked it). Now a peg with a wide head stands on the rim beside each short wall, like a coat
+# button. The band's loop drops over the head and sits round the stem, under the head. The head flares at 45 degrees,
+# so it prints rim-down with no supports.
+PEG_X = 6.5                              # peg centre, measured out from the wall
+STEM_R, HEAD_R = 2.5, 4.5                # stem and head radius: the head overhangs the stem by 2 mm all round
+STEM_TOP, FLARE_TOP, HEAD_TOP = 6.0, 8.0, 9.5   # heights up from the panel
 for sx in (1, -1):
-    w = sx * (OW / 2 - 0.2)
-    for sy in (1, -1):
-        y0, y1 = sorted((sy * BAR_W / 2, sy * (BAR_W / 2 + CHEEK_T)))
-        part = part.union(bx(w, sx * (OW / 2 + LOOP_OUT), y0, y1, 0, COLLAR_H))
-    part = part.union(bx(sx * (OW / 2 + LOOP_GAP), sx * (OW / 2 + LOOP_OUT), -BAR_W / 2 - 0.2, BAR_W / 2 + 0.2, BAR_Z0, BAR_Z1))
+    c = (sx * (OW / 2 + PEG_X), 0)
+    peg = (cq.Workplane("XY").center(*c).circle(STEM_R).extrude(STEM_TOP)
+           .union(cq.Workplane("XY", origin=(c[0], c[1], STEM_TOP)).circle(STEM_R).workplane(offset=FLARE_TOP - STEM_TOP).circle(HEAD_R).loft())
+           .union(cq.Workplane("XY", origin=(c[0], c[1], FLARE_TOP)).circle(HEAD_R).extrude(HEAD_TOP - FLARE_TOP)))
+    part = part.union(peg)
+print("peg: gap between head and wall %.1f, head reaches %.1f from the wall, rim is %.1f wide" % (PEG_X - HEAD_R, PEG_X + HEAD_R, FL_SIDE))
 
 s = part.val(); bb = s.BoundingBox()
-cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v4-loops.stl"), tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v5-pegs.stl"), tolerance=0.01, angularTolerance=0.1)
 cam = cq.Workplane("XY").box(CAM_W, CAM_H, CAM_D, centered=(True, True, False))
 clash = part.intersect(cam).val().Volume() if part.intersect(cam).vals() else 0.0
 print("valid", s.isValid(), "solids", len(part.solids().vals()), "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin, "volume %.0f mm3" % s.Volume())
