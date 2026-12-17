@@ -18,11 +18,18 @@ FW, FH = OW + 2 * FL_SIDE, OH + 2 * FL_TB              # flange outside
 flange = cq.Workplane("XY").rect(FW, FH).extrude(FL_T).edges("|Z").fillet(3)
 collar = cq.Workplane("XY").rect(OW, OH).extrude(COLLAR_H)
 part = flange.union(collar).cut(cq.Workplane("XY", origin=(0, 0, -1)).rect(PW, PH).extrude(COLLAR_H + 2))
-slot = cq.Workplane("XY", origin=(0, 0, SLOT_Z0)).rect(OW + 2, SLOT_W).extrude(SLOT_Z1 - SLOT_Z0)
-part = part.cut(slot)
+# v3: the side slits are gone (the camera blocked them, user spotted it). Instead each short wall has a wedge-shaped
+# hook on its OUTSIDE. A rubber band stretches from one hook, over the back of the camera, to the other hook.
+# The wedge's underside slopes at 45 degrees, so it prints rim-down without supports.
+HOOK_OUT, HOOK_W = 5.0, 8.0              # how far the hook sticks out of the wall, and its width
+for sx in (1, -1):
+    x0 = sx * (OW / 2 - 0.2)
+    pts = [(x0, COLLAR_H - HOOK_OUT - 1.5), (x0 + sx * (HOOK_OUT + 0.2), COLLAR_H - 1.5), (x0 + sx * (HOOK_OUT + 0.2), COLLAR_H), (x0, COLLAR_H)]
+    hook = cq.Workplane("XZ", origin=(0, HOOK_W / 2, 0)).polyline(pts).close().extrude(HOOK_W)
+    part = part.union(hook)
 
 s = part.val(); bb = s.BoundingBox()
-cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder.stl"), tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v3-hooks.stl"), tolerance=0.01, angularTolerance=0.1)
 cam = cq.Workplane("XY").box(CAM_W, CAM_H, CAM_D, centered=(True, True, False))
 clash = part.intersect(cam).val().Volume() if part.intersect(cam).vals() else 0.0
 print("valid", s.isValid(), "solids", len(part.solids().vals()), "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin, "volume %.0f mm3" % s.Volume())
