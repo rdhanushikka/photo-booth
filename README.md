@@ -6,7 +6,7 @@ A party photo booth shaped like a giant game remote. Press the big "A" button, s
 
 Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a small thermal printer. The box is laser-cut cardboard; a few small parts are 3D printed and held with M3 screws and nuts through the side walls.
 
-![Front, back and side](pictures/photo-booth-front-back-side-nuts.png)
+![Front, back and side, with two Pis](pictures/photo-booth-front-back-side-two-pis.png)
 
 ## Files
 
