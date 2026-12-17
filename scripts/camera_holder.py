@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ---- sizes in mm ----
 CAM_W, CAM_H, CAM_D = 70.0, 25.0, 20.0   # MEASURED by ruler (so +/- 1 mm): webcam body, width x height x depth
 # First print (pocket 71.5 x 26.5) was too loose. User asked: height 1 mm less; width by judgement (also 0.9 less).
-CLEAR_W, CLEAR_H = 0.30, 0.25            # gap per side along the width / along the height
+CLEAR_W, CLEAR_H = 0.25, 0.25            # gap per side: user asked for 1 mm off both width and height of the first print
 WALL, COLLAR_H = 2.0, 12.0               # design choice: collar wall, and how far it stands off the panel
 FL_SIDE, FL_TB, FL_T = 8.0, 6.0, 1.6     # glue flange: width at the sides, at top/bottom, thickness
 SLOT_W, SLOT_Z0, SLOT_Z1 = 10.0, 5.0, 9.0  # tie slots through the two short walls
