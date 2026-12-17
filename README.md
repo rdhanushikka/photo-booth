@@ -21,8 +21,8 @@ Inside: Raspberry Pi, USB webcam, 3.5 inch screen, SparkFun Qwiic button, and a 
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |
 | `code` | | The booth program for the Raspberry Pi. See `code/README.md`. | Written. Tested without hardware only. |
 | `3d-print` | `photo-booth-a-button-cap.stl` | The big "A" cap. Pokes through the 30 mm hole from behind. Print 1. | Ready, from best guesses. |
-| `3d-print` | `photo-booth-a-button-cup.stl` | Cup that glues behind the panel and holds the Qwiic button board. Print 1. | Ready, from best guesses. The button's height (11 mm) is a guess. The board pocket is 27 mm, 1 mm spare on every side. |
-| `3d-print` | `photo-booth-a-button-shim.stl` | 1 mm spacer that goes in the cup in front of the board. Print 4; use as many as needed. | Ready |
+| `3d-print` | `photo-booth-a-button-cup.stl` | Cup, version 2. Glues behind the panel and holds the Qwiic button board on four corner pads, with room and two slots for the plug and cable. Print 1, **wide rim on the bed, supports OFF**. | Ready, not printed yet. The button's height (11 mm) is still a guess. |
+| `3d-print` | `photo-booth-a-button-shim.stl` | 1 mm C-shaped spacer half. Two halves sit on the cup's corner pads in front of the board. Print 4 only if the button is held pressed. | Ready |
 | `pictures` | | Drawings of the design | |
 | `scripts` | | The Python scripts that made the files above | |
 
