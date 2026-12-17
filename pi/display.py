@@ -45,16 +45,18 @@ def panel(rotation, spi_hz):
             pending.result()
             pending = None
 
-    def show(frame, rows=HEIGHT):
+    def show(frame, rows=HEIGHT, *, x=0, y=0, width=WIDTH):
         nonlocal pending
         finish()
-        if len(frame) != FRAME_BYTES or not 1 <= rows <= HEIGHT:
-            raise ValueError("Expected one 480 × 320 frame")
-        command(0x2A, (0, 0, 1, 0xDF))
-        command(0x2B, (0, 0, *divmod(rows - 1, 256)))
+        if not (0 <= x < x + width <= WIDTH and 0 <= y < y + rows <= HEIGHT):
+            raise ValueError("Window outside display")
+        if len(frame) != rows * width * 2:
+            raise ValueError("Pixel data does not match display window")
+        command(0x2A, (*divmod(x, 256), *divmod(x + width - 1, 256)))
+        command(0x2B, (*divmod(y, 256), *divmod(y + rows - 1, 256)))
         command(0x2C)
         spi.max_speed_hz = spi_hz
-        pixels = memoryview(frame)[:rows * WIDTH * 2]
+        pixels = memoryview(frame)
         if rows == HEIGHT or len(pixels) <= 65536:
             spi.writebytes2(pixels)
         else:
