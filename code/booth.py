@@ -32,6 +32,16 @@ def banner(img, text, size=28):
     return img
 
 
+def shutter_button(img):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((131, 248, 349, 311), radius=32, fill="black", outline="white", width=3)
+    d.rounded_rectangle((153, 269, 189, 293), radius=5, fill="white")
+    d.rectangle((163, 264, 178, 271), fill="white")
+    d.ellipse((161, 271, 181, 291), fill="black", outline="white", width=2)
+    d.text((263, 279), "Tap to start", font=font(20), fill="white", anchor="mm")
+    return img
+
+
 def big_number(img, n):
     d = ImageDraw.Draw(img)
     d.ellipse((W // 2 - 70, H // 2 - 70, W // 2 + 70, H // 2 + 70), fill=(255, 255, 255), outline=(0, 0, 0), width=6)
@@ -52,9 +62,12 @@ def main():
     ap.add_argument("--fake-camera", action="store_true", help="use a test pattern, no webcam needed")
     ap.add_argument("--no-printer", action="store_true", help="save strips but do not print")
     ap.add_argument("--spi", action="store_true", help="drive the Pi 5's 3.5 inch SPI panel directly")
+    ap.add_argument("--touch", action="store_true", help="use the SPI touchscreen shutter")
     ap.add_argument("--auto", type=int, default=0, help="take this many strips without a button press, then stop")
     args = ap.parse_args()
 
+    if args.touch and not args.spi:
+        ap.error("--touch requires --spi")
     if args.spi:
         import tomllib
         pi_dir = Path(__file__).resolve().parents[1] / "pi"
@@ -69,12 +82,18 @@ def main():
             device = settings["preview"]["device"]
             config.CAMERA_ID = find_camera() if device == "auto" else device
         with panel(**settings["display"]) as send_frame:
-            run(args, SpiScreen(send_frame))
+            screen = SpiScreen(send_frame)
+            if args.touch:
+                from touch import shutter
+                with shutter(settings["display"]["rotation"]) as tapped:
+                    run(args, screen, tapped)
+            else:
+                run(args, screen)
     else:
         run(args, Screen())
 
 
-def run(args, screen):
+def run(args, screen, tapped=None):
     photo_dir = Path(config.PHOTO_DIR)
     photo_dir.mkdir(exist_ok=True)
     camera = Camera(fake=args.fake_camera)
@@ -94,14 +113,18 @@ def run(args, screen):
             elapsed = now - t0
             pressed = button.pressed()
             new_press = pressed and not was_pressed
+            if tapped and tapped():
+                new_press = True
             was_pressed = pressed
             if args.auto and state == "LIVE" and elapsed > 0.2:
                 new_press = True
 
             if state == "LIVE":
                 button.led(255 if int(elapsed * 1.5) % 2 else 40)       # slow "press me" pulse
-                screen.show(banner(preview(photo), "Press A for photos!"))
+                live = preview(photo)
+                screen.show(shutter_button(live) if tapped else banner(live, "Press A for photos!"))
                 if new_press:
+                    print("Starting photo strip", flush=True)
                     photos, state, t0 = [], "READY", now
 
             elif state == "READY":
@@ -138,12 +161,16 @@ def run(args, screen):
                     else:
                         strip = build_strip(photos)
                         strip.save(photo_dir / f"strip_{datetime.now():%Y%m%d_%H%M%S}.png")
+                        print("Strip saved", flush=True)
                         printer.print_strip(strip)
                         state, t0 = "PRINTING", now
 
             elif state == "PRINTING":
                 dots = "." * (1 + int(elapsed * 2) % 3)
-                screen.show(message("Printing" + dots, "Grab your strip below"))
+                if printer.kind == "none":
+                    screen.show(message("Photos saved!", "Ready for the next round"))
+                else:
+                    screen.show(message("Printing" + dots, "Grab your strip below"))
                 if not printer.busy() and elapsed >= 2:
                     if printer.error:
                         screen.show(message("Printer is napping", "Your photos are saved!", (110, 40, 40)))

@@ -17,6 +17,15 @@ The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver.
 3. Run `python3 pi/preview.py` to check the picture. Press Ctrl+C to stop. For one unmirrored 1080p colour JPEG, run `python3 pi/camera.py`.
 4. Resume the service with `sudo systemctl start booth-preview.service`.
 
+## Use the on-screen shutter
+
+The Hosyond display uses SPI0 CE0 for the picture and CE1 for the XPT2046 touch controller. The touch area is calibrated for this 480 × 320 panel. No separate button or jumper wires are needed.
+
+1. Run `./pi/setup.sh app` once, then `sudo systemctl stop booth-preview.service` to release the webcam and screen.
+2. Run `~/booth-venv/bin/python code/booth.py --spi --touch --no-printer`. Press **Tap to start** at the bottom center. One press starts three countdowns, saves three photos and a strip in `captured_photos/`, then returns to the live view.
+3. To print each strip automatically after configuring the printer below, restart the command without `--no-printer`.
+4. Press Ctrl+C to exit. Run `sudo systemctl start booth-preview.service` to resume the preview. These steps leave the boot selection unchanged.
+
 ## Try one photo strip without a printer
 
 1. Run `./pi/setup.sh app` to create or update `~/booth-venv`, install the [booth app](../code/README.md) dependencies and enable I²C. Log in again if group access changed.
