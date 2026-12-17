@@ -70,3 +70,36 @@ ssh pi@BUTTON_IP 'umask 077; mkdir -p ~/.config/photo-booth; set -C; cat > ~/.co
 3. Click the green button once. Check for `Wireless shutter accepted` and `Strip saved`. Remove `--no-printer` to print on each session. A local Qwiic button is optional.
 
 Each press signs a fresh challenge. Both processes must be running. Restart them with updated addresses if DHCP changes either address.
+
+## Start both Pis automatically
+
+The service files assume user `pi`, a checkout at `/home/pi/photo-booth`, and the camera virtual environment at `/home/pi/booth-venv`. Complete the pairing and printer setup above first. On the button Pi enable I²C, load `i2c-dev` at boot and install `python3-smbus2`. On each Pi, create `~/.config/photo-booth/peer.env` with these fields, replacing the example values.
+
+```ini
+PEER=OTHER_PI_LAB_IPV4
+PEER_PROFILE=THIS_PI_LAB_CONNECTION_NAME
+PEER_MDNS=OTHER_PI_HOSTNAME.local
+```
+
+Find the local lab profile with `nmcli -g GENERAL.CONNECTION device show wlan0`. Each Pi uses the other Pi's saved IPv4 address on that profile. Update it and restart the service if the lab address changes. On other networks, the peer is resolved periodically via its local hostname. Enable Avahi and mDNS resolution on both Pis and allow Wi-Fi clients to communicate. The touchscreen remains usable offline.
+
+Run these commands from the project root on the camera Pi after stopping any manually launched booth.
+
+```bash
+sudo install -m 644 pi/photo-booth.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl disable --now booth-preview.service
+sudo systemctl enable --now photo-booth.service
+journalctl -u photo-booth -n 10
+```
+
+On the button Pi run the following.
+
+```bash
+sudo install -m 644 pi/photo-shutter.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now photo-shutter.service
+journalctl -u photo-shutter -n 10
+```
+
+For another Wi-Fi network, run `sudo nmcli --ask device wifi connect "NETWORK_NAME"` locally on each Pi when in range. This prompts privately and switches the active connection. To restore preview-only boot, disable and stop `photo-shutter` on the button Pi and `photo-booth` on the camera Pi with `sudo systemctl disable --now UNIT`, then run `sudo systemctl enable --now booth-preview` on the camera Pi.
