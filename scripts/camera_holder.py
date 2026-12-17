@@ -25,17 +25,16 @@ part = flange.union(collar).cut(cq.Workplane("XY", origin=(0, 0, -1)).rect(PW, P
 # so it prints rim-down with no supports.
 PEG_X = 8.5                              # peg centre, measured out from the wall
 STEM_R, HEAD_R = 2.5, 6.5                # stem and head radius: the head overhangs the stem by 4 mm all round (user asked for wider)
-STEM_TOP, FLARE_TOP, HEAD_TOP = 5.0, 9.0, 10.5   # heights up from the panel
+STEM_TOP, FLARE_TOP, HEAD_TOP = 7.0, 7.0, 9.5   # v7: user asked for NO slant, so the head is a flat disc. Its underside is a 4 mm flat overhang: print WITH supports   # heights up from the panel
 for sx in (1, -1):
     c = (sx * (OW / 2 + PEG_X), 0)
     peg = (cq.Workplane("XY").center(*c).circle(STEM_R).extrude(STEM_TOP)
-           .union(cq.Workplane("XY", origin=(c[0], c[1], STEM_TOP)).circle(STEM_R).workplane(offset=FLARE_TOP - STEM_TOP).circle(HEAD_R).loft())
            .union(cq.Workplane("XY", origin=(c[0], c[1], FLARE_TOP)).circle(HEAD_R).extrude(HEAD_TOP - FLARE_TOP)))
     part = part.union(peg)
 print("peg: gap between head and wall %.1f, head reaches %.1f from the wall, rim is %.1f wide" % (PEG_X - HEAD_R, PEG_X + HEAD_R, FL_SIDE))
 
 s = part.val(); bb = s.BoundingBox()
-cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v6-big-pegs.stl"), tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v7-flat-pegs.stl"), tolerance=0.01, angularTolerance=0.1)
 cam = cq.Workplane("XY").box(CAM_W, CAM_H, CAM_D, centered=(True, True, False))
 clash = part.intersect(cam).val().Volume() if part.intersect(cam).vals() else 0.0
 print("valid", s.isValid(), "solids", len(part.solids().vals()), "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin, "volume %.0f mm3" % s.Volume())
