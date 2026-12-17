@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175.0mm" height="320.0mm" viewBox="-5 -5 175.0 320.0">
+<circle cx="82.5" cy="28.0" r="10.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M78.500 56.000 A1.0 1.0 0 0 1 79.500 55.000 L85.500 55.000 A1.0 1.0 0 0 1 86.500 56.000 L86.500 62.000 L92.500 62.000 A1.0 1.0 0 0 1 93.500 63.000 L93.500 69.000 A1.0 1.0 0 0 1 92.500 70.000 L86.500 70.000 L86.500 76.000 A1.0 1.0 0 0 1 85.500 77.000 L79.500 77.000 A1.0 1.0 0 0 1 78.500 76.000 L78.500 70.000 L72.500 70.000 A1.0 1.0 0 0 1 71.500 69.000 L71.500 63.000 A1.0 1.0 0 0 1 72.500 62.000 L78.500 62.000 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="82.5" cy="104.0" r="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="42.5" y="134.25" width="80.0" height="51.5" rx="1" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="60.5" cy="197.0" r="3.5" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="82.5" cy="197.0" r="3.5" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="104.5" cy="197.0" r="3.5" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="72.5" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="72.5" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="72.5" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="77.5" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="77.5" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="77.5" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="82.5" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="82.5" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="82.5" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="87.5" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="87.5" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="87.5" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="92.5" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="92.5" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="92.5" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<rect x="51.5" y="254.0" width="62.0" height="12.0" rx="3" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="0" y="0" width="165.0" height="310.0" rx="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+</svg>
