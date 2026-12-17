@@ -1,7 +1,6 @@
 [preview]
 mirror = true
 fps = 20
-interlace = true
 device = "auto"
 
 [display]
