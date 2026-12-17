@@ -1,14 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Photo booth front panel. Units: millimetres. RED lines = cut through. BLUE lines = score / engrave (do not cut through). -->
-<svg xmlns="http://www.w3.org/2000/svg" width="130.0mm" height="300.0mm" viewBox="-5 -5 130.0 300.0">
-<circle cx="60.0" cy="28.0" r="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="130.0mm" height="320.0mm" viewBox="-5 -5 130.0 320.0">
+<circle cx="60.0" cy="28.0" r="10.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<path d="M56.000 56.000 A1.0 1.0 0 0 1 57.000 55.000 L63.000 55.000 A1.0 1.0 0 0 1 64.000 56.000 L64.000 62.000 L70.000 62.000 A1.0 1.0 0 0 1 71.000 63.000 L71.000 69.000 A1.0 1.0 0 0 1 70.000 70.000 L64.000 70.000 L64.000 76.000 A1.0 1.0 0 0 1 63.000 77.000 L57.000 77.000 A1.0 1.0 0 0 1 56.000 76.000 L56.000 70.000 L50.000 70.000 A1.0 1.0 0 0 1 49.000 69.000 L49.000 63.000 A1.0 1.0 0 0 1 50.000 62.000 L56.000 62.000 Z" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="60.0" cy="104.0" r="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
-<rect x="23.049999999999997" y="135.25" width="73.9" height="49.5" rx="1" fill="none" stroke="#ff0000" stroke-width="0.1"/>
-<rect x="29.0" y="227.0" width="62.0" height="6.0" rx="3.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
-<path d="M56.0 55.0 h8.0 v7.0 h7.0 v8.0 h-7.0 v7.0 h-8.0 v-7.0 h-7.0 v-8.0 h7.0 z" fill="none" stroke="#0000ff" stroke-width="0.1" stroke-linejoin="round"/>
-<circle cx="38.0" cy="196.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
-<circle cx="60.0" cy="196.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
-<circle cx="82.0" cy="196.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<rect x="20.0" y="134.25" width="80.0" height="51.5" rx="1" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<circle cx="38.0" cy="197.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="60.0" cy="197.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
+<circle cx="82.0" cy="197.0" r="3.5" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="50.0" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="50.0" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="50.0" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
@@ -24,5 +21,6 @@
 <circle cx="70.0" cy="208.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="70.0" cy="213.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
 <circle cx="70.0" cy="218.0" r="1.0" fill="none" stroke="#0000ff" stroke-width="0.1"/>
-<rect x="0" y="0" width="120.0" height="290.0" rx="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="29.0" y="254.0" width="62.0" height="12.0" rx="3" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="0" y="0" width="120.0" height="310.0" rx="15.0" fill="none" stroke="#ff0000" stroke-width="0.1"/>
 </svg>
