@@ -9,7 +9,7 @@ CAM_W, CAM_H, CAM_D = 70.0, 25.0, 20.0   # MEASURED by ruler (so +/- 1 mm): webc
 # First print (pocket 71.5 x 26.5) was too loose. User asked: height 1 mm less; width by judgement (also 0.9 less).
 CLEAR_W, CLEAR_H = 0.25, 0.25            # gap per side: user asked for 1 mm off both width and height of the first print
 WALL, COLLAR_H = 2.0, 12.0               # design choice: collar wall, and how far it stands off the panel
-FL_SIDE, FL_TB, FL_T = 11.0, 6.0, 1.6    # glue flange: width at the sides, at top/bottom, thickness
+FL_SIDE, FL_TB, FL_T = 15.0, 6.0, 1.6    # glue flange: width at the sides, at top/bottom, thickness
 SLOT_W, SLOT_Z0, SLOT_Z1 = 10.0, 5.0, 9.0  # tie slots through the two short walls
 PW, PH = CAM_W + 2 * CLEAR_W, CAM_H + 2 * CLEAR_H          # pocket
 OW, OH = PW + 2 * WALL, PH + 2 * WALL                  # collar outside
@@ -23,9 +23,9 @@ part = flange.union(collar).cut(cq.Workplane("XY", origin=(0, 0, -1)).rect(PW, P
 # closed band, user disliked it). Now a peg with a wide head stands on the rim beside each short wall, like a coat
 # button. The band's loop drops over the head and sits round the stem, under the head. The head flares at 45 degrees,
 # so it prints rim-down with no supports.
-PEG_X = 6.5                              # peg centre, measured out from the wall
-STEM_R, HEAD_R = 2.5, 4.5                # stem and head radius: the head overhangs the stem by 2 mm all round
-STEM_TOP, FLARE_TOP, HEAD_TOP = 6.0, 8.0, 9.5   # heights up from the panel
+PEG_X = 8.5                              # peg centre, measured out from the wall
+STEM_R, HEAD_R = 2.5, 6.5                # stem and head radius: the head overhangs the stem by 4 mm all round (user asked for wider)
+STEM_TOP, FLARE_TOP, HEAD_TOP = 5.0, 9.0, 10.5   # heights up from the panel
 for sx in (1, -1):
     c = (sx * (OW / 2 + PEG_X), 0)
     peg = (cq.Workplane("XY").center(*c).circle(STEM_R).extrude(STEM_TOP)
@@ -35,7 +35,7 @@ for sx in (1, -1):
 print("peg: gap between head and wall %.1f, head reaches %.1f from the wall, rim is %.1f wide" % (PEG_X - HEAD_R, PEG_X + HEAD_R, FL_SIDE))
 
 s = part.val(); bb = s.BoundingBox()
-cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v5-pegs.stl"), tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(part, os.path.join(ROOT, "3d-print", "photo-booth-camera-holder-v6-big-pegs.stl"), tolerance=0.01, angularTolerance=0.1)
 cam = cq.Workplane("XY").box(CAM_W, CAM_H, CAM_D, centered=(True, True, False))
 clash = part.intersect(cam).val().Volume() if part.intersect(cam).vals() else 0.0
 print("valid", s.isValid(), "solids", len(part.solids().vals()), "size %.1f x %.1f x %.1f" % (bb.xlen, bb.ylen, bb.zlen), "lowest z %.2f" % bb.zmin, "volume %.0f mm3" % s.Volume())
