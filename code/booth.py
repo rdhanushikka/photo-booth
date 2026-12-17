@@ -20,8 +20,12 @@ from strip import build_strip, font
 W, H = config.SCREEN_WIDTH, config.SCREEN_HEIGHT
 
 
-def preview(photo):
-    img = ImageOps.fit(photo, (W, H))
+def preview(photo, fast=False):
+    if fast:
+        small = ImageOps.fit(photo.convert("L"), (W // 2, H // 2), method=Image.Resampling.BILINEAR)
+        img = small.resize((W, H), Image.Resampling.NEAREST).convert("RGB")
+    else:
+        img = ImageOps.fit(photo, (W, H))
     return ImageOps.mirror(img) if config.MIRROR_PREVIEW else img
 
 
@@ -73,7 +77,7 @@ def main():
             device = settings["preview"]["device"]
             config.CAMERA_ID = find_camera() if device == "auto" else device
         with panel(**settings["display"]) as send_frame:
-            screen = SpiScreen(send_frame)
+            screen = SpiScreen(send_frame, settings["preview"]["interlace"])
             if args.touch:
                 from touch import shutter
                 with shutter(settings["display"]["rotation"]) as tapped:
@@ -95,6 +99,7 @@ def run(args, screen, tapped=None):
     button = Button()
     printer = Printer("none" if args.no_printer else None)
 
+    show_live = screen.show_live if args.spi else screen.show
     state, t0 = "LIVE", time.monotonic()
     was_pressed, photos, last, strips_done = False, [], None, 0
     print("Photo booth ready. Press the button.")
@@ -118,7 +123,7 @@ def run(args, screen, tapped=None):
 
             if state == "LIVE":
                 button.led(255 if int(elapsed * 1.5) % 2 else 40)       # slow "press me" pulse
-                screen.show(banner(preview(photo), "Press A for photos!"))
+                show_live(banner(preview(photo, fast=args.spi), "Press A for photos!"))
                 if new_press:
                     print("Starting photo strip", flush=True)
                     photos, state, t0 = [], "READY", now

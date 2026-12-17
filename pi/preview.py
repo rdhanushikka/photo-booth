@@ -26,16 +26,30 @@ def monochrome(pixels):
 class SpiScreen:
     """Display the booth app's composed frames as full-screen black and white dots."""
 
-    def __init__(self, send):
+    def __init__(self, send, interlace=False):
         self.send = send
+        self.interlace = interlace
+        self.field = None
+        self.grains = [Image.effect_noise((WIDTH, HEIGHT), 4) for _ in range(9)]
+        self.index = 0
+
+    def show_live(self, image):
+        self._draw(image, self.field)
+        if self.interlace:
+            self.field = 0 if self.field is None else 1 - self.field
 
     def show(self, image):
+        self.field = None
+        self._draw(image, None)
+
+    def _draw(self, image, field):
         small = image.convert("L").resize((WIDTH // 2, HEIGHT // 2), Image.Resampling.BOX)
         small = ImageEnhance.Contrast(small).enhance(1.1)
         gray = small.resize((WIDTH, HEIGHT), Image.Resampling.NEAREST)
-        grain = Image.effect_noise((WIDTH, HEIGHT), 4)
+        grain = self.grains[self.index]
+        self.index = (self.index + 1) % len(self.grains)
         frame = ImageChops.add(gray, grain, offset=-128)
-        self.send(monochrome(frame.tobytes()))
+        self.send(monochrome(frame.tobytes()), field)
 
 
 def title(message):
