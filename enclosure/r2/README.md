@@ -24,7 +24,7 @@ Open [R2-mounts.3mf](R2-mounts.3mf) in your slicer in millimetres at 100%. Keep 
 
 Cut the same outlines in card for a first fit. Use red vector cuts at 1:1. Check that a wall measures 80 × 306 mm in the laser software. Cut interior features first. The SVGs specify nominal finished geometry. Apply measured kerf compensation only once in the cutter software.
 
-- [R2-all-five.svg](laser/R2-all-five.svg) fits all five new panels on a 420 × 322 mm canvas. Allow for any machine margins.
+- [R2-all-five.svg](laser/R2-all-five.svg) cuts both sides, top, floor and removable back in one job. The 412 × 314 mm layout uses 4 mm gaps on a 420 × 322 mm page. All R2 layouts start at the top left (X = 0, Y = 0). If your cutter needs edge clearance, offset the entire job in the laser software and frame it before cutting. Keep the scale at 100%.
 - Alternatively use [R2-four-panels.svg](laser/R2-four-panels.svg) (256 × 322 mm canvas) for the two walls, top and floor, and [R2-back.svg](laser/R2-back.svg) (168 × 314 mm canvas) for one back. Reserve space for the back before cutting the first four. Both options produce the same parts.
 - [R2-scrap-joint.svg](laser/R2-scrap-joint.svg) is a small optional adhesive and screw test on scrap. Bond one bracket's 15 × 25 foot to the plain piece with the screw face flush to the edge. Put the drilled piece at a right angle with its hole 9.2 mm from the plain piece. Test the joint after the adhesive has cured.
 - The [cardboard jig](laser/R2-card-only-jig.svg) provides a temporary back and two width gauges. Measure the gauges after cutting. They should be 156 mm long.

@@ -1,63 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="322mm" viewBox="0 0 420 322">
-  <circle cx="13.2" cy="37" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="13.2" cy="104" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="13.2" cy="277.5" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="25" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="25" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="53.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="53.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 25.1 122.9 H 28.9 A 2.1 2.1 0 0 1 28.9 127.1 H 25.1 A 2.1 2.1 0 0 1 25.1 122.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 25.1 196.9 H 28.9 A 2.1 2.1 0 0 1 28.9 201.1 H 25.1 A 2.1 2.1 0 0 1 25.1 196.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 32.1 251.4 H 35.9 A 2.1 2.1 0 0 1 35.9 255.6 H 32.1 A 2.1 2.1 0 0 1 32.1 251.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 32.1 271.4 H 35.9 A 2.1 2.1 0 0 1 35.9 275.6 H 32.1 A 2.1 2.1 0 0 1 32.1 271.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 34.5 H 65.5 A 1.5 1.5 0 0 1 65.5 37.5 H 44.5 A 1.5 1.5 0 0 1 44.5 34.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 41.5 H 65.5 A 1.5 1.5 0 0 1 65.5 44.5 H 44.5 A 1.5 1.5 0 0 1 44.5 41.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 48.5 H 65.5 A 1.5 1.5 0 0 1 65.5 51.5 H 44.5 A 1.5 1.5 0 0 1 44.5 48.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 55.5 H 65.5 A 1.5 1.5 0 0 1 65.5 58.5 H 44.5 A 1.5 1.5 0 0 1 44.5 55.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 224.5 H 65.5 A 1.5 1.5 0 0 1 65.5 227.5 H 44.5 A 1.5 1.5 0 0 1 44.5 224.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 231.5 H 65.5 A 1.5 1.5 0 0 1 65.5 234.5 H 44.5 A 1.5 1.5 0 0 1 44.5 231.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 238.5 H 65.5 A 1.5 1.5 0 0 1 65.5 241.5 H 44.5 A 1.5 1.5 0 0 1 44.5 238.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 44.5 245.5 H 65.5 A 1.5 1.5 0 0 1 65.5 248.5 H 44.5 A 1.5 1.5 0 0 1 44.5 245.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="158.8" cy="37" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="158.8" cy="104" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="158.8" cy="277.5" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="147" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="147" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="118.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="118.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 143.1 122.9 H 146.9 A 2.1 2.1 0 0 1 146.9 127.1 H 143.1 A 2.1 2.1 0 0 1 143.1 122.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 143.1 196.9 H 146.9 A 2.1 2.1 0 0 1 146.9 201.1 H 143.1 A 2.1 2.1 0 0 1 143.1 196.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 136.1 251.4 H 139.9 A 2.1 2.1 0 0 1 139.9 255.6 H 136.1 A 2.1 2.1 0 0 1 136.1 251.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 136.1 271.4 H 139.9 A 2.1 2.1 0 0 1 139.9 275.6 H 136.1 A 2.1 2.1 0 0 1 136.1 271.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 34.5 H 127.5 A 1.5 1.5 0 0 1 127.5 37.5 H 106.5 A 1.5 1.5 0 0 1 106.5 34.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 41.5 H 127.5 A 1.5 1.5 0 0 1 127.5 44.5 H 106.5 A 1.5 1.5 0 0 1 106.5 41.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 48.5 H 127.5 A 1.5 1.5 0 0 1 127.5 51.5 H 106.5 A 1.5 1.5 0 0 1 106.5 48.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 55.5 H 127.5 A 1.5 1.5 0 0 1 127.5 58.5 H 106.5 A 1.5 1.5 0 0 1 106.5 55.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 224.5 H 127.5 A 1.5 1.5 0 0 1 127.5 227.5 H 106.5 A 1.5 1.5 0 0 1 106.5 224.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 231.5 H 127.5 A 1.5 1.5 0 0 1 127.5 234.5 H 106.5 A 1.5 1.5 0 0 1 106.5 231.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 238.5 H 127.5 A 1.5 1.5 0 0 1 127.5 241.5 H 106.5 A 1.5 1.5 0 0 1 106.5 238.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 106.5 245.5 H 127.5 A 1.5 1.5 0 0 1 127.5 248.5 H 106.5 A 1.5 1.5 0 0 1 106.5 245.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="278.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="278.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="393.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="393.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="267.2" cy="223" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="404.8" cy="223" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="295.5" cy="54" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="295.5" cy="130" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="376.5" cy="54" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <circle cx="376.5" cy="130" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 22 H 363 A 1.5 1.5 0 0 1 363 25 H 309 A 1.5 1.5 0 0 1 309 22 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 29 H 363 A 1.5 1.5 0 0 1 363 32 H 309 A 1.5 1.5 0 0 1 309 29 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 36 H 363 A 1.5 1.5 0 0 1 363 39 H 309 A 1.5 1.5 0 0 1 309 36 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 156 H 363 A 1.5 1.5 0 0 1 363 159 H 309 A 1.5 1.5 0 0 1 309 156 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 163 H 363 A 1.5 1.5 0 0 1 363 166 H 309 A 1.5 1.5 0 0 1 309 163 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 170 H 363 A 1.5 1.5 0 0 1 363 173 H 309 A 1.5 1.5 0 0 1 309 170 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 177 H 363 A 1.5 1.5 0 0 1 363 180 H 309 A 1.5 1.5 0 0 1 309 177 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 309 184 H 363 A 1.5 1.5 0 0 1 363 187 H 309 A 1.5 1.5 0 0 1 309 184 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 4 10.5 L 10.5 4 L 84 4 L 84 141 L 72 141 A 4 4 0 0 0 68 145 L 68 163 A 4 4 0 0 0 72 167 L 84 167 L 84 250 L 72 250 A 4 4 0 0 0 68 254 L 68 258 A 4 4 0 0 0 72 262 L 84 262 L 84 310 L 10.5 310 L 4 303.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 168 10.5 L 161.5 4 L 88 4 L 88 141 L 100 141 A 4 4 0 0 1 104 145 L 104 163 A 4 4 0 0 1 100 167 L 88 167 L 88 250 L 100 250 A 4 4 0 0 1 104 254 L 104 258 A 4 4 0 0 1 100 262 L 88 262 L 88 310 L 161.5 310 L 168 303.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 172 8 L 172 155 L 177 159 L 252 159 L 252 4 L 177 4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <path d="M 172 167 L 172 314 L 177 318 L 252 318 L 252 163 L 177 163 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
-  <rect x="256" y="4" width="160" height="306" rx="9" ry="9" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="9.2" cy="33" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="9.2" cy="100" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="9.2" cy="273.5" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="21" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="21" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="49.5" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="49.5" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 21.1 118.9 H 24.9 A 2.1 2.1 0 0 1 24.9 123.1 H 21.1 A 2.1 2.1 0 0 1 21.1 118.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 21.1 192.9 H 24.9 A 2.1 2.1 0 0 1 24.9 197.1 H 21.1 A 2.1 2.1 0 0 1 21.1 192.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 28.1 247.4 H 31.9 A 2.1 2.1 0 0 1 31.9 251.6 H 28.1 A 2.1 2.1 0 0 1 28.1 247.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 28.1 267.4 H 31.9 A 2.1 2.1 0 0 1 31.9 271.6 H 28.1 A 2.1 2.1 0 0 1 28.1 267.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 30.5 H 61.5 A 1.5 1.5 0 0 1 61.5 33.5 H 40.5 A 1.5 1.5 0 0 1 40.5 30.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 37.5 H 61.5 A 1.5 1.5 0 0 1 61.5 40.5 H 40.5 A 1.5 1.5 0 0 1 40.5 37.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 44.5 H 61.5 A 1.5 1.5 0 0 1 61.5 47.5 H 40.5 A 1.5 1.5 0 0 1 40.5 44.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 51.5 H 61.5 A 1.5 1.5 0 0 1 61.5 54.5 H 40.5 A 1.5 1.5 0 0 1 40.5 51.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 220.5 H 61.5 A 1.5 1.5 0 0 1 61.5 223.5 H 40.5 A 1.5 1.5 0 0 1 40.5 220.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 227.5 H 61.5 A 1.5 1.5 0 0 1 61.5 230.5 H 40.5 A 1.5 1.5 0 0 1 40.5 227.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 234.5 H 61.5 A 1.5 1.5 0 0 1 61.5 237.5 H 40.5 A 1.5 1.5 0 0 1 40.5 234.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 40.5 241.5 H 61.5 A 1.5 1.5 0 0 1 61.5 244.5 H 40.5 A 1.5 1.5 0 0 1 40.5 241.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="154.8" cy="33" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="154.8" cy="100" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="154.8" cy="273.5" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="143" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="143" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="114.5" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="114.5" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 139.1 118.9 H 142.9 A 2.1 2.1 0 0 1 142.9 123.1 H 139.1 A 2.1 2.1 0 0 1 139.1 118.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 139.1 192.9 H 142.9 A 2.1 2.1 0 0 1 142.9 197.1 H 139.1 A 2.1 2.1 0 0 1 139.1 192.9 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 132.1 247.4 H 135.9 A 2.1 2.1 0 0 1 135.9 251.6 H 132.1 A 2.1 2.1 0 0 1 132.1 247.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 132.1 267.4 H 135.9 A 2.1 2.1 0 0 1 135.9 271.6 H 132.1 A 2.1 2.1 0 0 1 132.1 267.4 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 30.5 H 123.5 A 1.5 1.5 0 0 1 123.5 33.5 H 102.5 A 1.5 1.5 0 0 1 102.5 30.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 37.5 H 123.5 A 1.5 1.5 0 0 1 123.5 40.5 H 102.5 A 1.5 1.5 0 0 1 102.5 37.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 44.5 H 123.5 A 1.5 1.5 0 0 1 123.5 47.5 H 102.5 A 1.5 1.5 0 0 1 102.5 44.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 51.5 H 123.5 A 1.5 1.5 0 0 1 123.5 54.5 H 102.5 A 1.5 1.5 0 0 1 102.5 51.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 220.5 H 123.5 A 1.5 1.5 0 0 1 123.5 223.5 H 102.5 A 1.5 1.5 0 0 1 102.5 220.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 227.5 H 123.5 A 1.5 1.5 0 0 1 123.5 230.5 H 102.5 A 1.5 1.5 0 0 1 102.5 227.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 234.5 H 123.5 A 1.5 1.5 0 0 1 123.5 237.5 H 102.5 A 1.5 1.5 0 0 1 102.5 234.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 102.5 241.5 H 123.5 A 1.5 1.5 0 0 1 123.5 244.5 H 102.5 A 1.5 1.5 0 0 1 102.5 241.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="274.5" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="274.5" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="389.5" cy="11.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="389.5" cy="294.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="263.2" cy="219" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="400.8" cy="219" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="291.5" cy="50" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="291.5" cy="126" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="372.5" cy="50" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="372.5" cy="126" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 18 H 359 A 1.5 1.5 0 0 1 359 21 H 305 A 1.5 1.5 0 0 1 305 18 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 25 H 359 A 1.5 1.5 0 0 1 359 28 H 305 A 1.5 1.5 0 0 1 305 25 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 32 H 359 A 1.5 1.5 0 0 1 359 35 H 305 A 1.5 1.5 0 0 1 305 32 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 152 H 359 A 1.5 1.5 0 0 1 359 155 H 305 A 1.5 1.5 0 0 1 305 152 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 159 H 359 A 1.5 1.5 0 0 1 359 162 H 305 A 1.5 1.5 0 0 1 305 159 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 166 H 359 A 1.5 1.5 0 0 1 359 169 H 305 A 1.5 1.5 0 0 1 305 166 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 173 H 359 A 1.5 1.5 0 0 1 359 176 H 305 A 1.5 1.5 0 0 1 305 173 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 305 180 H 359 A 1.5 1.5 0 0 1 359 183 H 305 A 1.5 1.5 0 0 1 305 180 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 0 6.5 L 6.5 0 L 80 0 L 80 137 L 68 137 A 4 4 0 0 0 64 141 L 64 159 A 4 4 0 0 0 68 163 L 80 163 L 80 246 L 68 246 A 4 4 0 0 0 64 250 L 64 254 A 4 4 0 0 0 68 258 L 80 258 L 80 306 L 6.5 306 L 0 299.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 164 6.5 L 157.5 0 L 84 0 L 84 137 L 96 137 A 4 4 0 0 1 100 141 L 100 159 A 4 4 0 0 1 96 163 L 84 163 L 84 246 L 96 246 A 4 4 0 0 1 100 250 L 100 254 A 4 4 0 0 1 96 258 L 84 258 L 84 306 L 157.5 306 L 164 299.5 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 168 4 L 168 151 L 173 155 L 248 155 L 248 0 L 173 0 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 168 163 L 168 310 L 173 314 L 248 314 L 248 159 L 173 159 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <rect x="252" y="0" width="160" height="306" rx="9" ry="9" fill="none" stroke="#ff0000" stroke-width="0.1" />
 </svg>

@@ -117,6 +117,9 @@ def verify(file, w, h, panels, count):
     # Re-read manufactured contours, including every arc, independent of SVG element order.
     paths, _ = svg2paths(str(file))
     assert len(paths) == count
+    bounds = np.array([curve.bbox() for curve in paths])
+    assert np.allclose(bounds[:, [0, 2]].min(axis=0), [0, 0], atol=1e-6)
+    assert np.all(bounds[:, [1, 3]].max(axis=0) <= [w, h])
     polys = []
     for line in paths:
         assert line.isclosed() and line.iscontinuous()
@@ -128,7 +131,7 @@ def verify(file, w, h, panels, count):
                 v = seg.point(t)
                 points.append((v.real, v.imag))
         poly = Polygon(points)
-        assert poly.is_valid and box(3, 3, w - 3, h - 3).contains(poly)
+        assert poly.is_valid
         assert all(poly.boundary.distance(other.boundary) > 1.9 for other in polys)
         polys.append(poly)
     outlines = [
@@ -156,26 +159,26 @@ def verify(file, w, h, panels, count):
 
 
 if __name__ == "__main__":
-    walls = [side(4, 4, 1), side(168, 4, -1), cap(172, 4), cap(172, 163)]
+    walls = [side(0, 0, 1), side(164, 0, -1), cap(168, 0), cap(168, 159)]
     save("R2-four-panels.svg", 256, 322, walls)
-    save("R2-all-five.svg", 420, 322, walls + [rear_panel(256, 4)])
-    save("R2-back.svg", 168, 314, [rear_panel(4, 4)])
+    save("R2-all-five.svg", 420, 322, walls + [rear_panel(252, 0)])
+    save("R2-back.svg", 168, 314, [rear_panel(0, 0)])
     save(
         "R2-card-only-jig.svg",
         207,
         314,
-        [rear_panel(4, 4), strip(168, 4, 15, 156), strip(187, 4, 15, 156)],
+        [rear_panel(0, 0), strip(164, 0, 15, 156), strip(183, 0, 15, 156)],
     )
     save(
         "R2-scrap-joint.svg",
         72,
         48,
         [
-            strip(4, 4, 30, 40),
+            strip(0, 0, 30, 40),
             (
-                [circle(47.2, 24, 4.2)],
-                rounded(38, 4, 30, 40),
-                box(38, 4, 68, 44) - m.disk(47.2, 24, 2.1),
+                [circle(43.2, 20, 4.2)],
+                rounded(34, 0, 30, 40),
+                box(34, 0, 64, 40) - m.disk(43.2, 20, 2.1),
             ),
         ],
     )
