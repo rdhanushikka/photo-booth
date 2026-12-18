@@ -1,5 +1,4 @@
 cadquery==2.8.0
-lib3mf==2.5.0
 lxml==6.2.1
 manifold3d==4.0.0
 mapbox-earcut==2.1.0

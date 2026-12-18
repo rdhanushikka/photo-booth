@@ -8,16 +8,13 @@ Keep the existing [165 × 310 × 2 mm front](../../laser-cut/photo-booth-front-p
 
 Use the side-wall slots 23 mm from the inside of the front for the main Pi bridge and 30 mm for the printer bar. The shutter cup has 2.8 mm nominal clearance under the bridge. Route the button lead upward. The rear Pi, fan and servo board mount on the cover. Leave enough slack to disconnect the lead when opening the cover.
 
-## 1. Print one bracket first
+## 1. Print the 20 mounting brackets
 
 Use the **5.6 mm hex pocket** at the cut corner of the [nut-fit test](../../3d-print/photo-booth-nut-fit-test.stl). All 20 brackets and both four-hole bars use the same 3 mm deep hex recess centred on a 3.4 mm through-hole. The old top-loading slot illustration applies only to earlier parts.
 
 Press each nut into the hex opening on the **inside face** before assembly. Start the screw from the round hole on the outside. The four rear Pi tray screws still take loose nuts. The acrylic cut files are unchanged.
 
-Open [R2-mounts.3mf](R2-mounts.3mf) at 100% in millimetres. This plate contains only **20 brackets** in four rows of five and **eight optional 0.8 mm U-shims** in two columns on the right. Keep the objects separate. Use 0.20 mm layers, four walls and supports off. Preview the slice on your printer profile.
-
-1. Print Bracket 01 alone. Its bore prints horizontally. Test the M3 nut and an M3 × 10 screw with a 0.5 mm washer through 2 mm scrap. Check that the nut seats and the screw turns without spinning it.
-2. If it fits, exclude Bracket 01 from the remaining print. Print the shims only where the measured gap fits.
+Open [R2-brackets-20.stl](R2-brackets-20.stl) at 100% in millimetres. The file contains **20 identical brackets** in four rows of five, with 6 mm gaps. The full set measures 99 × 118 × 15 mm. It excludes spacers and all other holders. Use 0.20 mm layers, four walls and supports off. Preview the slice on your printer profile.
 
 The [main Pi bridge](../../3d-print/photo-booth-main-pi-bridge.stl) and [printer bar](../../3d-print/photo-booth-printer-bar.stl) with the revised nut pockets are separate files. The other existing holders also stay off this plate.
 
@@ -33,7 +30,7 @@ Cut the same outlines in card for a first fit. Use red vector cuts at 1:1. Check
 ## 3. Check the fit before using the black sheet
 
 1. Put the cable notches at the rear, larger notch above smaller. Face all clipped corners towards the front. Centre the 155 × 80 mm top and floor between the walls with 0.5 mm per side. Target 156 mm between the walls and 2.5 mm from the outer walls to each front edge. The floor's inside surface sits 4 mm above the front's bottom.
-2. Measure both bars and the narrowest point along their insertion path. Allow at least 1 mm total extra width. At nominal size the bars measure 154.4 mm. Use measured spacers at their eight screws so tightening leaves the walls straight. Dry-fit the display, the webcam USB plug, the printer with its charging plug, the second Pi with its fan and the button lead. Check paper feed, rear closure and removal before committing to acrylic.
+2. Measure both bars and the narrowest point along their insertion path. Allow at least 1 mm total extra width. At nominal size the bars measure 154.4 mm. Check the gaps at the eight bar screws before tightening. If needed, fill the measured gaps separately to keep the walls straight. Dry-fit the display, the webcam USB plug, the printer with its charging plug, the second Pi with its fan and the button lead. Check paper feed, rear closure and removal before committing to acrylic.
 3. Load and retain the nuts. The 20 brackets divide into six bonded to the back of the front, four to the top and four to the floor for side screws, plus six facing the back. Attach those six to the shell, two each on the top and floor and one on each wall. Align the receiver ends flush with a flat temporary rear template. Leave the rear panel free of glue. Fit both ends before tightening the second wall.
 4. The single 160 × 306 mm back comes off with the six perimeter screws. The other four hold the Pi tray. Support the back and disconnect the button cable before lifting it away.
 
