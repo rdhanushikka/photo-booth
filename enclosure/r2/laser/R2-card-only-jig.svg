@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="207mm" height="314mm" viewBox="0 0 207 314">
+  <circle cx="26.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="26.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="141.5" cy="15.2" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="141.5" cy="298.8" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="15.2" cy="223" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="152.8" cy="223" r="2.1" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="43.5" cy="54" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="43.5" cy="130" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="124.5" cy="54" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <circle cx="124.5" cy="130" r="2" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 22 H 111 A 1.5 1.5 0 0 1 111 25 H 57 A 1.5 1.5 0 0 1 57 22 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 29 H 111 A 1.5 1.5 0 0 1 111 32 H 57 A 1.5 1.5 0 0 1 57 29 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 36 H 111 A 1.5 1.5 0 0 1 111 39 H 57 A 1.5 1.5 0 0 1 57 36 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 156 H 111 A 1.5 1.5 0 0 1 111 159 H 57 A 1.5 1.5 0 0 1 57 156 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 163 H 111 A 1.5 1.5 0 0 1 111 166 H 57 A 1.5 1.5 0 0 1 57 163 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 170 H 111 A 1.5 1.5 0 0 1 111 173 H 57 A 1.5 1.5 0 0 1 57 170 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 177 H 111 A 1.5 1.5 0 0 1 111 180 H 57 A 1.5 1.5 0 0 1 57 177 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 57 184 H 111 A 1.5 1.5 0 0 1 111 187 H 57 A 1.5 1.5 0 0 1 57 184 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <rect x="4" y="4" width="160" height="306" rx="9" ry="9" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 168 4 h 15 v 156 h -15 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+  <path d="M 187 4 h 15 v 156 h -15 Z" fill="none" stroke="#ff0000" stroke-width="0.1" />
+</svg>

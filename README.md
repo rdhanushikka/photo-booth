@@ -1,5 +1,7 @@
 # Photo booth
 
+> **Building the 80 mm acrylic enclosure?** Follow the [R2 build guide](enclosure/r2/README.md) for the 165 × 310 mm front, the [mounting plate](enclosure/r2/R2-mounts.3mf), [laser files](enclosure/r2/laser) and [CAD assembly](enclosure/r2/cad). R2 has 156 mm between the walls and a single removable back. The older cardboard dimensions below apply to the earlier prototype.
+>
 > **Picking this up?** Read [CLAUDE.md](CLAUDE.md) first. It lists what is untested, what is undecided, and what not to cut or print yet. Claude Code reads that file by itself when it opens this folder.
 
 A party photo booth shaped like a giant game remote. Press the big "A" button, see a countdown on the screen, and get a printed photo strip.
