@@ -8,7 +8,13 @@ Run commands from the repository root on the Pi as your regular user. Keep the c
 2. Run `./pi/setup.sh stage`. It installs missing packages, enables SPI, updates group access and enables `booth-preview.service`. It disables the recognised legacy `piscreen.service` for the next boot if previously enabled. Running services stay unchanged.
 3. When ready, run `sudo reboot`. Expect a three-second title followed by the live view. Check startup with `journalctl -u booth-preview.service -b`.
 
-The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. The booth decodes the 720p webcam feed in a separate FFmpeg process and displays the newest frame. The booth holds the grain pattern steady and updates 16 × 16 tiles when at least eight dots change. Adjacent tiles share a transfer. One band refreshes per frame to clear small differences within 18 frames. Broad motion triggers a full preview transfer. The countdown, review, and return to live view always redraw the entire screen. Captures and prints use the original camera frames. Set `rotation = 180` to turn the image upside down.
+The preview drives SPI0 CE0 directly. It needs no desktop or framebuffer driver. [booth.toml](booth.toml) sets a mirrored, full-screen **480 × 320** image with black and white dots. The booth decodes the 720p webcam feed in a separate FFmpeg process and displays the newest frame. The booth holds the grain pattern steady and updates 16 × 16 tiles when at least eight dots change. Adjacent tiles share a transfer. One band refreshes per frame to clear small differences within 18 frames. Broad motion triggers a full preview transfer. The countdown, review, and return to live view always redraw the entire screen. Captures and prints use the full-resolution, orientation-corrected frames.
+
+### Orientation in the assembled booth
+
+Both devices are mounted upside down. In [booth.toml](booth.toml), `[display]` rotation turns the entire interface and its touch target. The independent `[camera]` rotation corrects the webcam before preview, capture and strip layout. Both are set to 180. Set either to 0 if that device is mounted upright. Preview mirroring stays separate. Restart with `sudo systemctl restart photo-booth.service` when idle.
+
+Check that the banner reads upright along the bottom and that the photos match the orientation of the strip title.
 
 ## Check the camera or run the preview by hand
 

@@ -1,8 +1,11 @@
+[camera]
+rotation = 180
+
 [preview]
 mirror = true
 fps = 20
 device = "auto"
 
 [display]
-rotation = 0
+rotation = 180
 spi_hz = 32000000

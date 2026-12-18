@@ -2,6 +2,7 @@
 
 import argparse
 import subprocess
+import tomllib
 from datetime import datetime
 from pathlib import Path
 
@@ -30,9 +31,17 @@ def _input(device, size):
     ]
 
 
+def _orientation():
+    settings = tomllib.loads(Path(__file__).with_name("booth.toml").read_text())
+    rotation = settings.get("camera", {}).get("rotation", 0)
+    if rotation not in (0, 180):
+        raise ValueError("Camera rotation must be 0 or 180 degrees")
+    return ["hflip", "vflip"] if rotation else []
+
+
 def gray_command(device, width, height):
     return _input(device, f"{width}x{height}") + [
-        "-loglevel", "error", "-vf", "settb=1/30,setpts=N",
+        "-loglevel", "error", "-vf", ",".join(["settb=1/30", "setpts=N", *_orientation()]),
         "-pix_fmt", "gray", "-threads", "1",
         "-fps_mode", "passthrough", "-f", "rawvideo", "pipe:1",
     ]
@@ -45,6 +54,7 @@ def stream_command(device, width, height, fps, mirror=False):
         f"scale={width // 2}:{height // 2}:flags=area",
         "format=gray",
         "eq=contrast=1.10",
+        *_orientation(),
     ]
     if mirror:
         filters.append("hflip")
@@ -58,7 +68,10 @@ def stream_command(device, width, height, fps, mirror=False):
 def capture(device, dest):
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    command = _input(device, "1920x1080") + [
+    command = _input(device, "1920x1080")
+    if filters := _orientation():
+        command.extend(["-vf", ",".join(filters)])
+    command += [
         "-n", "-ss", "1.5", "-frames:v", "1", "-q:v", "2", "-update", "1", str(dest),
     ]
     subprocess.run(command, check=True, timeout=15)
