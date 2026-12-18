@@ -1,5 +1,9 @@
 # R2 • mounts and black acrylic
 
+[Illustrated assembly guide](R2-assembly-guide.pdf) · [Front alignment diagram](R2-front-alignment.png) · [Optional card guides](laser/R2-card-wall-guides.svg)
+
+**Bolt the brackets to the side walls before gluing their feet to the front.** The actual screw holes set the positions. Print page 7 of the guide at 100% on Letter paper and check the 100 mm scale mark. For a laser, the card SVG cuts the same two flat strips and two notched guides on stiff card. Measure the 156 mm spans after cutting. No extra acrylic is needed.
+
 Keep the existing [165 × 310 × 2 mm front](../../laser-cut/photo-booth-front-panel-v3-wide-button-holes.svg). The enclosure has **80 mm of internal depth** and measures **84 mm front to back** across the acrylic. The two Pis, printer and camera fit in the nominal model. Test the actual hardware in card before cutting the 2 mm black acrylic.
 
 ![R2 assembled, open and exploded](cad/R2-assembly.png)
@@ -31,14 +35,22 @@ Cut the same outlines in card for a first fit. Use red vector cuts at 1:1. Check
 
 1. Put the cable notches at the rear, larger notch above smaller. Face all clipped corners towards the front. Centre the 155 × 80 mm top and floor between the walls with 0.5 mm per side. Target 156 mm between the walls and 2.5 mm from the outer walls to each front edge. The floor's inside surface sits 4 mm above the front's bottom.
 2. Measure both bars and the narrowest point along their insertion path. Allow at least 1 mm total extra width. At nominal size the bars measure 154.4 mm. Check the gaps at the eight bar screws before tightening. If needed, fill the measured gaps separately to keep the walls straight. Dry-fit the display, the webcam USB plug, the printer with its charging plug, the second Pi with its fan and the button lead. Check paper feed, rear closure and removal before committing to acrylic.
-3. Load and retain the nuts. The 20 brackets divide into six bonded to the back of the front, four to the top and four to the floor for side screws, plus six facing the back. Attach those six to the shell, two each on the top and floor and one on each wall. Align the receiver ends flush with a flat temporary rear template. Leave the rear panel free of glue. Fit both ends before tightening the second wall.
-4. The single 160 × 306 mm back comes off with the six perimeter screws. The other four hold the Pi tray. Support the back and disconnect the button cable before lifting it away.
+
+## 4. Assemble the shell
+
+![Front bracket holes, cross-section and spacing guides](R2-front-alignment.png)
+
+1. **Six front brackets.** With the front face down, use the three round holes nearest each wall’s clipped edge. Seat the nuts inside, start screws from outside and turn each foot flat. The temporary card guides sit about 70 and 185 mm from the camera end. Brace the walls square and check the diagonals. Keep the inner spacing at 156 mm and the outside at 160 mm. Check both bars before gluing.
+2. **One wall at a time.** Mark the wall ends. Remove the notched guides and lift one wall with all three brackets still attached. Protect the wall edge. Apply adhesive only under the feet, keep a dry margin and lower onto the marks. Refit the guides and brace through the adhesive’s specified cure. Check that both walls unscrew and refit.
+3. **Eight end brackets.** Refit the walls. Use the remaining four round holes per wall to locate the feet against the top and floor. Bond one end at a time. Keep the side seams and the 0.5 mm gap on each side free of glue.
+4. **Six rear brackets.** Undo the six front screws and lift off the empty shell. Bolt the last six brackets to the protected back through its perimeter holes. Two feet point toward the top, two toward the floor and one toward each wall. Follow page 5 to bond each foot to the shell while the back holds it in position. Leave the back free of adhesive.
+5. **Hardware.** After full cure, check removal and refitting before installing the electronics. The four inner screws hold the button Pi tray to the back. Undo only the six perimeter screws to open the booth. Support the cover and unplug the button cable before lifting the cover clear.
 
 The nominal CAD and file geometry were checked digitally. The physical fit, adhesive, kerf, cable routing and individual printer settings still need a trial.
 
-## 4. Rebuild the files
+## 5. Rebuild the files
 
-Run these commands from the repository root in a Python 3.12 virtual environment. The coupon, brackets and bar ends share the same cutter in [nut_fit.py](../../scripts/nut_fit.py). The scripts use the wide front SVG and the existing holders from `3d-print/`. They regenerate the plate, laser layouts and GLB. The STEP assembly and preview image are separate snapshots of this revision.
+Run these commands from the repository root in a Python 3.12 virtual environment. The coupon, brackets and bar ends share the same cutter in [nut_fit.py](../../scripts/nut_fit.py). The scripts use the wide front SVG and the existing holders from `3d-print/`. They regenerate the plate, laser layouts and GLB. The STEP assembly, preview, alignment diagram and illustrated guide are snapshots of this revision.
 
 ```sh
 python -m pip install -r enclosure/r2/src/requirements.txt

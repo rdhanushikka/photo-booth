@@ -82,6 +82,14 @@ def strip(x, y, w, h):
     return [], rounded(x, y, w, h), box(x, y, x + w, y + h)
 
 
+def wall_guide(y):
+    guide = box(0, y, 184, y + 30)
+    for x in (11.8, 170):
+        guide -= box(x, y + 16, x + 2.2, y + 30)
+    points = " L ".join(f"{x:g} {v:g}" for x, v in guide.exterior.coords[:-1])
+    return [], path(f"M {points} Z"), guide
+
+
 def save(name, w, h, panels):
     file = dest / name
     doc = ET.Element(
@@ -163,6 +171,12 @@ if __name__ == "__main__":
     save("R2-four-panels.svg", 256, 322, walls)
     save("R2-all-five.svg", 420, 322, walls + [rear_panel(252, 0)])
     save("R2-back.svg", 168, 314, [rear_panel(0, 0)])
+    save(
+        "R2-card-wall-guides.svg",
+        192,
+        110,
+        [wall_guide(0), wall_guide(34), strip(0, 68, 156, 15), strip(0, 87, 156, 15)],
+    )
     save(
         "R2-card-only-jig.svg",
         207,
