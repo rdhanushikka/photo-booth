@@ -31,8 +31,7 @@ def build_strip(photos, when=None):
     h = header + len(photos) * (ph + gap) + footer
     strip = Image.new("L", (w, h), 255)
     d = ImageDraw.Draw(strip)
-    d.text((w // 2, 34), config.STRIP_TITLE, font=font(40), fill=0, anchor="mm")
-    d.text((w // 2, 74), config.STRIP_SUBTITLE, font=font(26), fill=0, anchor="mm")
+    d.text((w // 2, header // 2), config.STRIP_TITLE, font=font(40), fill=0, anchor="mm")
     y = header
     for p in photos:
         tile = ImageOps.fit(p.convert("L"), (pw, ph), method=Image.Resampling.LANCZOS)
