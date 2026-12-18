@@ -16,6 +16,14 @@ Both devices are mounted upside down. In [booth.toml](booth.toml), `[display]` r
 
 Check that the banner reads upright along the bottom and that the photos match the orientation of the strip title.
 
+### Faces in backlit rooms
+
+The booth uses grayscale even with a colour webcam. At startup, the camera requests backlight compensation and 60 Hz flicker reduction for US lighting. It leaves automatic exposure in control. Remove unsupported entries from `[camera.controls]` in [booth.toml](booth.toml) or check available values with `v4l2-ctl --list-ctrls-menus`. A rejected control is logged and the camera still starts.
+
+The `[camera]` setting `shadow_lift = 0.95` brightens darker tones in the live view and saved booth photos. It applies globally and uses no face detection. Set it to 0 to disable it or lower it if faces look pale. Restart the booth service after editing. The standalone colour JPEG command skips this grayscale adjustment.
+
+[Strip composition](../code/strip.py) applies a second, gentler lift and mild sharpening to each resized photo before the printer turns it into dots. The title and date bypass this step. If the background is bright, put a diffuse light near the lens facing the people in the shot.
+
 ## Check the camera or run the preview by hand
 
 1. Release the webcam and display with `sudo systemctl stop booth-preview.service`.

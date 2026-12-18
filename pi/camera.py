@@ -23,7 +23,17 @@ def find_camera():
     raise RuntimeError("No USB webcam found. Connect it and check v4l2-ctl --list-devices.")
 
 
+def _settings():
+    return tomllib.loads(Path(__file__).with_name("booth.toml").read_text()).get("camera", {})
+
+
 def _input(device, size):
+    for name, value in _settings().get("controls", {}).items():
+        try:
+            subprocess.run(["v4l2-ctl", "-d", str(device), "-c", f"{name}={value}"],
+                           check=True, timeout=3)
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f"Skipping webcam control {name}: {error}", flush=True)
     return [
         "ffmpeg", "-nostdin", "-f", "v4l2", "-input_format", "mjpeg",
         "-video_size", size, "-framerate", "30", "-probesize", "32",
@@ -32,16 +42,26 @@ def _input(device, size):
 
 
 def _orientation():
-    settings = tomllib.loads(Path(__file__).with_name("booth.toml").read_text())
-    rotation = settings.get("camera", {}).get("rotation", 0)
+    rotation = _settings().get("rotation", 0)
     if rotation not in (0, 180):
         raise ValueError("Camera rotation must be 0 or 180 degrees")
     return ["hflip", "vflip"] if rotation else []
 
 
+def _gray_filters():
+    lift = float(_settings().get("shadow_lift", 0))
+    if not 0 <= lift <= 2:
+        raise ValueError("Camera shadow_lift must be between 0 and 2")
+    filters = ["format=gray", *_orientation()]
+    if lift:
+        filters.append(f"lut=y=val+{lift}*val*(1-val/255)^2")
+    return filters
+
+
 def gray_command(device, width, height):
+    filters = ["settb=1/30", "setpts=N", *_gray_filters()]
     return _input(device, f"{width}x{height}") + [
-        "-loglevel", "error", "-vf", ",".join(["settb=1/30", "setpts=N", *_orientation()]),
+        "-loglevel", "error", "-vf", ",".join(filters),
         "-pix_fmt", "gray", "-threads", "1",
         "-fps_mode", "passthrough", "-f", "rawvideo", "pipe:1",
     ]
@@ -52,9 +72,7 @@ def stream_command(device, width, height, fps, mirror=False):
         f"fps={fps}",
         f"crop='min(iw,ih*{width}/{height})':'min(ih,iw*{height}/{width})'",
         f"scale={width // 2}:{height // 2}:flags=area",
-        "format=gray",
-        "eq=contrast=1.10",
-        *_orientation(),
+        *_gray_filters(),
     ]
     if mirror:
         filters.append("hflip")

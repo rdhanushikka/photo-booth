@@ -1,6 +1,6 @@
 """Builds the printed photo strip. Needs only Pillow, so it can be tested on any computer."""
 from datetime import datetime
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 import config
 
@@ -36,7 +36,9 @@ def build_strip(photos, when=None):
     y = header
     for p in photos:
         tile = ImageOps.fit(p.convert("L"), (pw, ph), method=Image.Resampling.LANCZOS)
-        tile = ImageOps.autocontrast(tile, cutoff=1)
+        # Lift dark tones before dithering, keeping paper white and ink black.
+        tile = tile.point(lambda v: v + 0.55 * v * (1 - v / 255) ** 2)
+        tile = tile.filter(ImageFilter.UnsharpMask(radius=3, percent=50, threshold=4))
         strip.paste(tile, (margin, y))
         d.rectangle((margin, y, margin + pw - 1, y + ph - 1), outline=0, width=2)
         y += ph + gap
