@@ -1,4 +1,4 @@
-"""Export the mounting plate and verify it with two independent 3MF readers."""
+"""Export just the R2 brackets and shims and verify it with two independent 3MF readers."""
 
 from itertools import combinations
 from zipfile import ZipFile
@@ -14,10 +14,8 @@ plate = wrapper.CreateModel()
 placed = {}
 
 
-def add(label, source, x, y, turn=False):
+def add(label, source, x, y):
     part = part_mesh(source)
-    if turn:
-        part.apply_transform(tm.transformations.rotation_matrix(np.pi / 2, [0, 0, 1]))
     assert part.is_volume and part.body_count == 1
     part.apply_translation(-part.bounds[0])
     obj = plate.AddMeshObject()
@@ -31,22 +29,18 @@ def add(label, source, x, y, turn=False):
     placed[label] = part.apply_translation([x, y, 0])
 
 
-add("Main Pi bridge", "main-pi-bridge", 10, 158)
-add("Printer bar", "printer-bar", 10, 116)
-add("Button Pi tray - support peg heads", "button-pi-tray", 26, 21)
-add("Camera holder - support peg heads", "camera-holder-v7-flat-pegs", 125, 68.5)
-add("Shutter switch cup - wide rim down", "a-button-cup", 125, 14)
-for i in range(16):
-    add(f"Bracket {i + 1:02}", "bracket", 171 + (i % 4) * 20, 128 + (i // 4) * 30)
-for i in range(4):
-    add(f"Bracket {i + 17:02}", "bracket", 179 + (i % 2) * 31, 16 + (i // 2) * 21, True)
-for i in range(8):
-    add(
-        f"Bar shim {i + 1} - nominal 0.8 mm",
-        "shim",
-        9 if i < 4 else 236,
-        (40 if i < 4 else 61) + (i % 4) * 16.5,
-    )
+for row in range(4):
+    y = 69 + 31 * row
+    for col in range(5):
+        add(f"Bracket {5 * row + col + 1:02}", "bracket", 60 + 21 * col, y)
+    for col in range(2):
+        add(
+            f"Optional shim {2 * row + col + 1:02} - 0.8 mm",
+            "shim",
+            168 + 17 * col,
+            y + 7.25,
+        )
+
 plate.QueryWriter("3mf").WriteToFile(str(job))
 with ZipFile(job) as z:
     assert z.testzip() is None
@@ -62,7 +56,7 @@ while it.MoveNext():
     assert it.GetCurrent().GetObjectResource().IsValid()
     count += 1
 scene = tm.load_scene(job)
-assert len(scene.geometry) == count == len(placed) == 33
+assert len(scene.geometry) == count == len(placed) == 28
 assert set(scene.geometry) == set(placed)
 bounds = {}
 for n in scene.graph.nodes_geometry:
@@ -72,7 +66,7 @@ for n in scene.graph.nodes_geometry:
     assert np.allclose(part.bounds, placed[key].bounds, atol=0.0001)
     assert abs(part.volume - placed[key].volume) < 0.12
     a, b = part.bounds
-    assert abs(a[2]) < 0.0001 and 0 < b[2] <= 24.001
+    assert abs(a[2]) < 0.0001 and 0 < b[2] <= 15.001
     assert a[0] >= 9 and a[1] >= 12 and b[0] <= 247 and b[1] <= 247
     assert a[0] >= 25 or a[1] >= 35
     bounds[key] = part.bounds[:, :2]

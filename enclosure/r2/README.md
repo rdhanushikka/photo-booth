@@ -14,11 +14,12 @@ Use the **5.6 mm hex pocket** at the cut corner of the [nut-fit test](../../3d-p
 
 Press each nut into the hex opening on the **inside face** before assembly. Start the screw from the round hole on the outside. The four rear Pi tray screws still take loose nuts. The acrylic cut files are unchanged.
 
-Open [R2-mounts.3mf](R2-mounts.3mf) in your slicer in millimetres at 100%. Keep separate objects. This is unsliced geometry arranged on a 256 × 256 mm plate. Use the printer and material profile for the actual machine. Start with 0.20 mm layers and four walls. Print by layer and preview the supports, brims and machine clearances before starting.
+Open [R2-mounts.3mf](R2-mounts.3mf) at 100% in millimetres. This plate contains only **20 brackets** in four rows of five and **eight optional 0.8 mm U-shims** in two columns on the right. Keep the objects separate. Use 0.20 mm layers, four walls and supports off. Preview the slice on your printer profile.
 
-- Select Bracket 01 by itself first. Its bore prints horizontally, so check it with the same hardware that fit the upright coupon. Test an M3 nut in the pocket and an M3 × 10 screw with a 0.5 mm washer through 2 mm scrap. Check that the nut seats, stays aligned and resists spinning. If it fits, exclude that bracket from the remaining print.
-- Use supports beneath the flat peg heads on the **camera holder** and **button Pi tray**. Allow support to start on their bases. Leave supports off the other parts. Keep nut pockets empty and the wide rim of the switch cup on the bed.
-- The plate has 20 identical brackets, a main Pi bridge, printer bar, camera holder, button Pi tray, switch cup and eight optional 0.8 mm spacers. Skip anything already made. Use spacers only where the measured gap fits. No decorative parts are included.
+1. Print Bracket 01 alone. Its bore prints horizontally. Test the M3 nut and an M3 × 10 screw with a 0.5 mm washer through 2 mm scrap. Check that the nut seats and the screw turns without spinning it.
+2. If it fits, exclude Bracket 01 from the remaining print. Print the shims only where the measured gap fits.
+
+The [main Pi bridge](../../3d-print/photo-booth-main-pi-bridge.stl) and [printer bar](../../3d-print/photo-booth-printer-bar.stl) with the revised nut pockets are separate files. The other existing holders also stay off this plate.
 
 ## 2. Choose one laser layout
 
