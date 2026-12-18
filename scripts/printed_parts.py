@@ -1,39 +1,27 @@
 # Photo booth printed parts that need no measurement of a bought part.
-import math, os, subprocess
+import os
 import cadquery as cq
+from nut_fit import TEST_FLATS, nut_cut
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "3d-print")
 
 # ---- parameters (mm) ----
-M3_HOLE   = 3.4    # datasheet: M3 screw is 3.0, +0.4 so it slides through
-NUT_AF    = 5.6    # MEASURED by test print 2026-12-16: the 5.6 pocket holds an M3 nut without glue (5.8 is looser)
-NUT_DEEP  = 3.0    # datasheet: M3 nut is 2.4 thick, pocket a little deeper
 # shelf ledge
 L_LEN, L_TALL, L_THK = 60.0, 24.0, 8.0     # design choice
 FL_OUT, FL_THK = 18.0, 4.0                 # flange the shelf rests on (design choice)
 HOLE_X = (15.0, 45.0); HOLE_Y = 10.0
 
-def hexpocket(wp, af, deep):
-    return wp.polygon(6, af / math.cos(math.radians(30))).cutBlind(-deep)
-
 def ledge():
     body = cq.Workplane("XY").box(L_LEN, L_TALL, L_THK, centered=False)
     flange = cq.Workplane("XY").box(L_LEN, FL_THK, FL_OUT, centered=False).translate((0, L_TALL - FL_THK, 0))
     p = body.union(flange)
-    pts = [(x, HOLE_Y) for x in HOLE_X]
-    p = p.faces("<Z").workplane(origin=(0, 0, 0)).pushPoints([(x, -y) for x, y in pts]).hole(M3_HOLE)
-    p = hexpocket(cq.Workplane("XY", origin=(0, 0, L_THK)).add(p).pushPoints(pts), NUT_AF, NUT_DEEP) if False else p
-    for x, y in pts:
-        cutter = cq.Workplane("XY", origin=(x, y, L_THK - NUT_DEEP)).polygon(6, NUT_AF / math.cos(math.radians(30))).extrude(NUT_DEEP + 0.01)
-        p = p.cut(cutter)
+    for x in HOLE_X:
+        p = p.cut(nut_cut("XY", (x, HOLE_Y, 0), L_THK))
     return p
 
 def nut_test():
-    afs = (5.6, 5.8, 6.0)
     p = cq.Workplane("XY").box(42, 14, 6, centered=False)
-    for i, af in enumerate(afs):
-        x = 8 + 13 * i
-        p = p.cut(cq.Workplane("XY", origin=(x, 7, -1)).circle(M3_HOLE / 2).extrude(8))
-        p = p.cut(cq.Workplane("XY", origin=(x, 7, 6 - NUT_DEEP)).polygon(6, af / math.cos(math.radians(30))).extrude(NUT_DEEP + 0.01))
+    for i, af in enumerate(TEST_FLATS):
+        p = p.cut(nut_cut("XY", (8 + 13 * i, 7, 0), 6, flats=af))
     # one cut corner marks the tightest pocket (5.6) end
     p = p.cut(cq.Workplane("XY", origin=(0, 0, -1)).polyline([(0, 0), (4, 0), (0, 4)]).close().extrude(8))
     return p

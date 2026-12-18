@@ -1,10 +1,8 @@
 """R2 assembly in mm. Z increases from the inside of the front towards the back."""
 
 import xml.etree.ElementTree as xml
-from functools import lru_cache
 from pathlib import Path
 
-import cadquery as cq
 import numpy as np
 import trimesh as t
 from shapely.geometry import LineString, Point, Polygon
@@ -72,8 +70,6 @@ def cyl(org, d, h, r, n=20):
 
 
 def part_mesh(name):
-    if name == "bracket":
-        return make_bracket().copy()
     if name == "shim":
         gap = rect(-2.1, -5, 2.1, 0).union(disk(0, 0, 2.1))
         return plate(rect(-5.5, -4.5, 5.5, 6) - gap, 0.8)
@@ -86,25 +82,6 @@ def rounded(x, y, w, h, r):
         if r
         else rect(x, y, x + w, y + h)
     )
-
-
-@lru_cache(maxsize=1)
-def make_bracket():
-    """Flat foot at Z=0, screw entering along X, M3 nut loaded from above."""
-
-    def block(x, y, z, w, length, h):
-        return cq.Workplane("XY").box(w, length, h, centered=False).translate((x, y, z))
-
-    foot = block(0, -12.5, 0, 15, 25, 3)
-    part = foot.union(block(0, -12.5, 3, 9, 25, 12))
-    slot = block(2.8, -3, 5.6, 3.2, 6, 10)
-    lead = block(2.4, -3.5, 13.8, 4, 7, 2)
-    bore = cq.Workplane("YZ", origin=(-1, 0, 9)).circle(1.8).extrude(11)
-    shape = part.cut(slot).cut(lead).cut(bore).val()
-    vertices, faces = shape.tessellate(0.01, 0.1)
-    mesh = t.Trimesh([v.toTuple() for v in vertices], faces)
-    assert mesh.is_volume and abs(mesh.volume - shape.Volume()) < 1
-    return mesh
 
 
 def front():

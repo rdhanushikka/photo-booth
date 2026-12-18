@@ -10,9 +10,13 @@ Use the side-wall slots 23 mm from the inside of the front for the main Pi bridg
 
 ## 1. Print one bracket first
 
+Use the **5.6 mm hex pocket** at the cut corner of the [nut-fit test](../../3d-print/photo-booth-nut-fit-test.stl). All 20 brackets and both four-hole bars use the same 3 mm deep hex recess centred on a 3.4 mm through-hole. The old top-loading slot illustration applies only to earlier parts.
+
+Press each nut into the hex opening on the **inside face** before assembly. Start the screw from the round hole on the outside. The four rear Pi tray screws still take loose nuts. The acrylic cut files are unchanged.
+
 Open [R2-mounts.3mf](R2-mounts.3mf) in your slicer in millimetres at 100%. Keep separate objects. This is unsliced geometry arranged on a 256 × 256 mm plate. Use the printer and material profile for the actual machine. Start with 0.20 mm layers and four walls. Print by layer and preview the supports, brims and machine clearances before starting.
 
-- Select Bracket 01 by itself first. Test an M3 nut in the pocket and an M3 × 10 screw with washer through a 2 mm scrap. Check that the nut seats, stays aligned and resists spinning. If it fits, exclude that bracket from the remaining print.
+- Select Bracket 01 by itself first. Its bore prints horizontally, so check it with the same hardware that fit the upright coupon. Test an M3 nut in the pocket and an M3 × 10 screw with a 0.5 mm washer through 2 mm scrap. Check that the nut seats, stays aligned and resists spinning. If it fits, exclude that bracket from the remaining print.
 - Use supports beneath the flat peg heads on the **camera holder** and **button Pi tray**. Allow support to start on their bases. Leave supports off the other parts. Keep nut pockets empty and the wide rim of the switch cup on the bed.
 - The plate has 20 identical brackets, a main Pi bridge, printer bar, camera holder, button Pi tray, switch cup and eight optional 0.8 mm spacers. Skip anything already made. Use spacers only where the measured gap fits. No decorative parts are included.
 
@@ -36,10 +40,11 @@ The nominal CAD and file geometry were checked digitally. The physical fit, adhe
 
 ## 4. Rebuild the files
 
-Run these commands from the repository root in a Python 3.12 virtual environment. The scripts use the wide front SVG and the existing holders from `3d-print/`. They regenerate the plate, laser layouts and GLB. The STEP assembly and preview image are separate snapshots of this revision.
+Run these commands from the repository root in a Python 3.12 virtual environment. The coupon, brackets and bar ends share the same cutter in [nut_fit.py](../../scripts/nut_fit.py). The scripts use the wide front SVG and the existing holders from `3d-print/`. They regenerate the plate, laser layouts and GLB. The STEP assembly and preview image are separate snapshots of this revision.
 
 ```sh
 python -m pip install -r enclosure/r2/src/requirements.txt
+python scripts/screw_holders.py
 python enclosure/r2/src/check_fit.py
 python enclosure/r2/src/mounts.py
 python enclosure/r2/src/laser.py
