@@ -28,9 +28,8 @@ For the Raspberry Pi 5 with the 3.5-inch screen, start with [camera preview and 
 | `3d-print` | `photo-booth-arrow-pad-button.stl` | Placeholder arrow pad that sits in its hole. Flange glues to the back of the panel. Print 1. | Ready. Made for a 2 mm panel. |
 | `3d-print` | `photo-booth-small-round-button.stl` | Placeholder small button. Print 3. | Ready. Made for a 2 mm panel. |
 | `code` | | The booth program for the Raspberry Pi. See `code/README.md`. | Written. Tested without hardware only. |
-| `3d-print` | `photo-booth-a-button-cap.stl` | The big "A" cap. Pokes through the 30 mm hole from behind. Print 1. | Ready, from best guesses. |
-| `3d-print` | `photo-booth-a-button-cup.stl` | Cup, version 2. Glues behind the panel and holds the Qwiic button board on four corner pads, with room and two slots for the plug and cable. Print 1, **wide rim on the bed, supports OFF**. | Ready, not printed yet. The button's height (11 mm) is still a guess. |
-| `3d-print` | `photo-booth-a-button-shim.stl` | 1 mm C-shaped spacer half. Two halves sit on the cup's corner pads in front of the board. Print 4 only if the button is held pressed. | Ready |
+| `3d-print` | `photo-booth-a-button-cap.stl` | Reuse the black A cap. The tab points toward the camera. | The measured height with the released switch and board is 19 mm. |
+| `3d-print` | [photo-booth-a-button-holder-v3.stl](3d-print/photo-booth-a-button-holder-v3.stl) | Solid-backed Qwiic button holder. Print one, **flat back down, supports off**. Replaces the V2 cup and spacers. | [Assembly drawing](enclosure/r2/R2-button-fit.png). CAD checked, physical fit pending. |
 | `pictures` | | Drawings of the design | |
 | `scripts` | | The Python scripts that made the files above | |
 
@@ -38,7 +37,7 @@ Print settings: PLA, 0.2 mm layers, 3 walls, 20% infill, no supports.
 
 ## Not made yet
 
-- Pi bar, webcam cradle, webcam ring, "A" button cap, button holder (need measurements of the real parts)
+- Webcam ring (needs measurements of the real part)
 - The rest of the cardboard box (needs cardboard thickness and the laser cutter's bed size)
 
 ## Open questions

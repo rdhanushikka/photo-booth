@@ -2,11 +2,26 @@
 
 from itertools import combinations
 
+import button_holder as button
 import manifold3d as mf
 import numpy as np
-from model import X, Y, Z, models, part_mesh, parts, pose, rearholes, sideholes, slots
+from model import (
+    X,
+    Y,
+    Z,
+    box,
+    models,
+    part_mesh,
+    parts,
+    pose,
+    rearholes,
+    sideholes,
+    slots,
+)
 from shapely.affinity import rotate
 from shapely.geometry import Point, Polygon
+from shapely.geometry import box as rectangle
+from shapely.ops import unary_union
 
 
 def opening(mesh, center, normal):
@@ -92,6 +107,49 @@ def check(i, j, shift=(0, 0, 0)):
 for i, j in combinations(models, 2):
     check(i, j)
 print(pairs, "nominal candidates")
+
+
+def check_button_seat():
+    # Cross-section just below the PCB, in SparkFun's board coordinates.
+    tray = part_mesh("a-button-holder-v3")
+    rings = tray.section(Z, [0, 0, button.SEAT - 0.01]).discrete
+    seat = Polygon()
+    for ring in rings:
+        seat ^= Polygon(ring[:, :2] + [12.7, 17.78])
+    seat &= rectangle(0, 0, 25.4, 25.4)
+    assert len(seat.geoms) == 8
+
+    tests = [
+        Point(x, y).buffer(0.611) for x in (11.43, 13.97) for y in (15.24, 17.78, 20.32)
+    ]
+    jumpers = [
+        rectangle(3.08, y - 0.64, 4.54, y + 0.64) for y in (1.27, 3.175, 5.08, 6.985)
+    ]
+    header = [Point(x, 1.27).buffer(0.94) for x in (7.62, 10.16, 12.7, 15.24, 17.78)]
+    gap = seat.distance(unary_union(tests + jumpers + header))
+    assert gap >= 0.7, gap
+    print(
+        f"Button supports clear programming pads, address jumpers and header by {gap:.2f} mm or more"
+    )
+
+
+check_button_seat()
+
+# The measured stack includes the printed cap but excludes the free play.
+gap = models["Switch stem"].bounds[0, 2] - models["A"].bounds[1, 2]
+stack = models["Switch PCB"].bounds[1, 2] - models["A"].bounds[0, 2] - gap
+assert np.allclose([gap, stack], [button.FREE_PLAY, button.STACK])
+for travel in np.arange(0, 1.01, 0.1):
+    for dx, dy in [(0, 0), (0.2, 0), (-0.2, 0), (0, 0.2), (0, -0.2)]:
+        for fixed in ("Front", "D-pad", "A holder", "Switch body", "Switch PCB"):
+            check("A", fixed, (dx, dy, travel))
+lo, hi = models["Switch PCB"].bounds
+cy = (lo[1] + hi[1]) / 2
+for x0, x1 in [(52, lo[0]), (hi[0], 113)]:
+    plug = solid(box([x0, cy - 5, lo[2] - 4], [x1, cy + 5, lo[2]]))
+    assert (plug ^ solids["A holder"]).volume() < 0.0001
+print("A cap clears fixed parts, both Qwiic exits clear a 10 × 4 mm plug")
+
 groups = {n: g for n, c, g in parts}
 for off in [1, 2, 5, 8, 10, 14, 18, 22, 28, 35, 45, 53, 62, 75, 90]:
     for i in models:

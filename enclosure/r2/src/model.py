@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as xml
 from pathlib import Path
 
+import button_holder as button
 import numpy as np
 import trimesh as t
 from shapely.geometry import LineString, Point, Polygon
@@ -112,19 +113,23 @@ def front():
 
 
 front()
-for name, file, x, y, z in [
-    ("D-pad", "arrow-pad-button", 82.5, 66, 1.5),
-    ("A", "a-button-cap", 82.5, 104, 1.5),
-] + [
-    ("Dot" + str(i), "small-round-button", 82.5 + i * 22, 197, 1.5) for i in (-1, 0, 1)
-]:
-    put(
-        name,
-        pose(part_mesh(file), (x, y, z), X, -Y, -Z),
-        7 if name == "A" else 6,
-        "face",
-    )
-put("Cup", part_mesh("a-button-cup"), 1, "face", (82.5, 104, 0.2))
+put("D-pad", pose(part_mesh("arrow-pad-button"), (82.5, 66, 1.5), X, -Y, -Z), 6, "face")
+for i in (-1, 0, 1):
+    dot = pose(part_mesh("small-round-button"), (82.5 + i * 22, 197, 1.5), X, -Y, -Z)
+    put("Dot" + str(i), dot, 6, "face")
+put(
+    "A",
+    pose(part_mesh("a-button-cap"), (82.5, 104, button.FLANGE), -Y, -X, -Z),
+    7,
+    "face",
+)
+holder_z = button.DEPTH + button.GLUE
+put(
+    "A holder",
+    pose(part_mesh("a-button-holder-v3"), (82.5, 104, holder_z), X, -Y, -Z),
+    1,
+    "face",
+)
 put(
     "Camera cradle", part_mesh("camera-holder-v7-flat-pegs"), 1, "face", (82.5, 28, 0.2)
 )
@@ -158,8 +163,27 @@ for name, org, group in [
     put(name + " GPIO", box([6, 3, -11], [57, 8, 0]), 5, group, org)
 put("Cooler envelope", box([42, 72, 58], [103, 115, 73.4]), 9, "lid")
 put("Servo board envelope", box([43, 63, 48], [102, 90, 58]), 2, "lid")
-put("Switch envelope", box([70, 91.5, 12.7], [95, 116.5, 14.3]), 2, "face")
-put("Switch stem", cyl([82.5, 104, 1.7], Z, 11, 5), 8, "face")
+switch_z = button.PCB_REAR - button.PCB_THICKNESS
+tip_z = button.FLANGE + button.FREE_PLAY
+board_y = 104 + button.OFFSET
+half = button.BOARD / 2
+board = rect(82.5 - half, board_y - half, 82.5 + half, board_y + half)
+for i, (dx, dy) in enumerate(button.HOLES):
+    x, y = 82.5 + dx, 104 - dy
+    board -= disk(x, y, 1.651)
+    put(f"Switch screw {i}", cyl([x, y, switch_z], Z, 10, 1.5), 9, "face")
+    put(f"Switch head {i}", cyl([x, y, switch_z], -Z, 2.5, 2.8), 9, "face")
+    nut = disk(x, y, 3.2) - disk(x, y, 1.55)
+    put(f"Switch nut {i}", plate(nut, 2.4), 7, "face", (0, 0, holder_z))
+put("Switch PCB", plate(board, button.PCB_THICKNESS), 2, "face", (0, 0, switch_z))
+put("Switch body", box([76.5, 98, switch_z - 4], [88.5, 110, switch_z]), 6, "face")
+put("Switch stem", cyl([82.5, 104, tip_z], Z, switch_z - 4 - tip_z, 3.5), 8, "face")
+for i, (dx, dy) in enumerate(button.LEADS):
+    pin = cyl([82.5 + dx, 104 - dy, button.PCB_REAR], Z, 4.1 if dy == 0 else 2.2, 0.8)
+    put(f"Switch pin {i}", pin, 9, "face")
+for i, x in enumerate((69.8, 90.2)):
+    socket = box([x, board_y - 3.5, switch_z - 3.2], [x + 5, board_y + 3.5, switch_z])
+    put(f"Qwiic socket {i}", socket, 5, "face")
 
 
 def sideholes():

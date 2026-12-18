@@ -10,7 +10,7 @@ Keep the existing [165 × 310 × 2 mm front](../../laser-cut/photo-booth-front-p
 
 [STEP assembly](cad/Booth-R2.step) · [3D model](cad/Booth-R2.glb) · [Tolerances and fit checks](cad/Fit-notes.md)
 
-Use the side-wall slots 23 mm from the inside of the front for the main Pi bridge and 30 mm for the printer bar. The shutter cup has 2.8 mm nominal clearance under the bridge. Route the button lead upward. The rear Pi, fan and servo board mount on the cover. Leave enough slack to disconnect the lead when opening the cover.
+Use the side-wall slots 23 mm from the inside of the front for the main Pi bridge and 30 mm for the printer bar. The V3 holder clears the bridge by 7.2 mm at the overlap. Route the button lead sideways, then upward. The rear Pi, fan and servo board mount on the cover. Leave enough slack to disconnect the lead when opening the cover.
 
 ## 1. Print the 20 mounting brackets
 
@@ -21,6 +21,14 @@ Press each nut into the hex opening on the **inside face** before assembly. Star
 Open [R2-brackets-20-hole-down.stl](R2-brackets-20-hole-down.stl) at 100% in millimetres. The file contains **20 identical brackets** in four rows of five, with 6 mm gaps. The full set measures 99 × 118 × 15 mm. It excludes spacers and all other holders. Keep the supplied orientation with the **round screw openings on the bed and hex pockets facing up**. Use 0.20 mm layers, four walls and **supports off**. Disable auto-orientation. The first layer should show 20 rectangles with a round hole in each.
 
 The [main Pi bridge](../../3d-print/photo-booth-main-pi-bridge.stl) and [printer bar](../../3d-print/photo-booth-printer-bar.stl) with the revised nut pockets are separate files. The other existing holders also stay off this plate.
+
+### A-button holder · separate print
+
+![Fit the board into the holder and align the key with the camera](R2-button-fit.png)
+
+1. Print **one [V3 holder](../../3d-print/photo-booth-a-button-holder-v3.stl)** at 100% scale, flat back down, 0.20 mm layers, four walls and supports off. Set 16 solid bottom layers for a solid 3.2 mm back. Reuse the black cap. Skip the old cup and spacers.
+2. Put the board’s two holes at the notched end. Check that the PCB sits flat and the pin tips drop into the wells. Fit two additional M3 × 10 mm screws from the switch side with nuts on the back. Snug them gently. Plug the cable in through either side before closing.
+3. Insert the cap from behind the acrylic. Aim both tab and notch toward the camera. Hold the rim against the panel with a 0.2 mm allowance for adhesive. Check that the cap clicks and returns freely. Adjust the gap if needed before bonding only the rim. Keep glue off the cap, switch and cable. The board will be captive after bonding.
 
 ## 2. Choose one laser layout
 
@@ -55,6 +63,7 @@ Run these commands from the repository root in a Python 3.12 virtual environment
 ```sh
 python -m pip install -r enclosure/r2/src/requirements.txt
 python scripts/screw_holders.py
+python enclosure/r2/src/button_holder.py
 python enclosure/r2/src/check_fit.py
 python enclosure/r2/src/mounts.py
 python enclosure/r2/src/laser.py
