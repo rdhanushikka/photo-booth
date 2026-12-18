@@ -14,7 +14,7 @@ Use the **5.6 mm hex pocket** at the cut corner of the [nut-fit test](../../3d-p
 
 Press each nut into the hex opening on the **inside face** before assembly. Start the screw from the round hole on the outside. The four rear Pi tray screws still take loose nuts. The acrylic cut files are unchanged.
 
-Open [R2-brackets-20.stl](R2-brackets-20.stl) at 100% in millimetres. The file contains **20 identical brackets** in four rows of five, with 6 mm gaps. The full set measures 99 × 118 × 15 mm. It excludes spacers and all other holders. Use 0.20 mm layers, four walls and supports off. Preview the slice on your printer profile.
+Open [R2-brackets-20-hole-down.stl](R2-brackets-20-hole-down.stl) at 100% in millimetres. The file contains **20 identical brackets** in four rows of five, with 6 mm gaps. The full set measures 99 × 118 × 15 mm. It excludes spacers and all other holders. Keep the supplied orientation with the **round screw openings on the bed and hex pockets facing up**. Use 0.20 mm layers, four walls and **supports off**. Disable auto-orientation. The first layer should show 20 rectangles with a round hole in each.
 
 The [main Pi bridge](../../3d-print/photo-booth-main-pi-bridge.stl) and [printer bar](../../3d-print/photo-booth-printer-bar.stl) with the revised nut pockets are separate files. The other existing holders also stay off this plate.
 

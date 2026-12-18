@@ -11,7 +11,7 @@ Do not use the earlier side-kit cutting templates with this assembly. R2 is a pr
 
 ## Nut and screw alignment
 
-The cut-corner pocket on the test print is the reference. The 20 brackets, four Pi bridge locations and four printer bar locations have a 5.6 mm across-flats hex recess 3 mm deep and a concentric Ø3.4 mm through-hole. Seat nuts from the inside, along the screw axis. Test a bracket with the nut and screw before printing the batch. The first coupon was printed with the hole vertical. These holes run horizontally.
+The cut-corner pocket on the test print is the reference. The 20 brackets, four Pi bridge locations and four printer bar locations have a 5.6 mm across-flats hex recess 3 mm deep and a concentric Ø3.4 mm through-hole. Seat nuts from the inside, along the screw axis. On the R2 print plate each bracket is rotated so the screw hole runs vertically, as on the fit coupon. The round opening sits on the bed and the hex pocket opens upward. The separate bridge and printer bar retain horizontal bores.
 
 | Nominal dimensions in mm | Bracket | Bridge or bar |
 |---|---:|---:|
