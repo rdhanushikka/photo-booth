@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 # --- the party ---
-STRIP_TITLE = "wii Slam"
+STRIP_TITLE = "Wii Slam"
 PHOTOS_PER_STRIP = 3
 
 # --- timing, in seconds ---
